@@ -42,7 +42,7 @@ export function render() {
   const s = state.doc.settings;
   s.links ||= []; s.heroStats ||= []; s.marquee ||= [];
   s.cv ||= { asset: '', label: { en: 'CV' } };
-  s.theme ||= {}; s.seo ||= { description: { en: '' }, ogImage: '', siteUrl: '' };
+  s.theme ||= {}; s.seo ||= { description: { en: '' }, ogImage: '', siteUrl: '' }; s.analytics ||= { goatcounterCode: '' };
   const fonts = Object.keys(FONTS).map((f) => [f, f]);
   return h('div.view',
     h('div.view__head', h('h1', 'Settings')),
@@ -102,5 +102,27 @@ export function render() {
     section('Search engines & sharing',
       loc(s.seo, 'description', 'Site description', { multiline: true, rows: 2, wide: true, help: 'Shown by Google under your site name, and in link previews. Aim for 120–160 characters.' }),
       assetField(s.seo, 'ogImage', 'Link preview image', 'image', { help: 'Shown when the site is shared on LinkedIn, WhatsApp etc. Best size 1200 × 630 px.' }),
-      text(s.seo, 'siteUrl', 'Site address', { type: 'url', help: 'Your public address, e.g. https://frosty-ksa.github.io/ (change it if you add a custom domain).' })));
+      text(s.seo, 'siteUrl', 'Site address', { type: 'url', help: 'Your public address, e.g. https://frosty-ksa.github.io/ (change it if you add a custom domain).' })),
+
+    analyticsSection(s.analytics));
+}
+
+/** GoatCounter: code field, setup steps, and "count my own visits" for this browser only. */
+function analyticsSection(a) {
+  const own = h('input', { type: 'checkbox', checked: (() => { try { return localStorage.getItem('skipgc') !== '1'; } catch { return true; } })() });
+  own.addEventListener('change', () => { try { localStorage.setItem('skipgc', own.checked ? '0' : '1'); } catch { /* storage blocked */ } });
+  return section('Visitor statistics (GoatCounter)',
+    h('p.field__help.field--wide', 'Off until you enter a code. GoatCounter counts page views without cookies and without collecting personal data. The site sends one tiny request per page view; no GoatCounter code runs on your site.'),
+    text(a, 'goatcounterCode', 'GoatCounter code', { placeholder: 'e.g. mohammed-hashem', transform: (v) => v.trim().toLowerCase(),
+      help: 'Only the code, not the whole address: for https://mohammed-hashem.goatcounter.com the code is mohammed-hashem. Leave empty to turn statistics off.' }),
+    h('details.field--wide.gc-steps', h('summary', 'How to set it up (about 5 minutes, free)'),
+      h('ol',
+        h('li', 'Go to ', h('a', { href: 'https://www.goatcounter.com/signup', target: '_blank', rel: 'noopener' }, 'goatcounter.com/signup'), ' and create an account (free for personal, non-commercial sites).'),
+        h('li', 'Pick a code — your statistics will be at https://', h('i', 'code'), '.goatcounter.com.'),
+        h('li', 'Skip the “add this script to your site” step: this site already sends the visits itself.'),
+        h('li', 'Type the code in the field above and press Publish.'),
+        h('li', 'Open the live site in a private window and check the visit appears in GoatCounter after a minute.'))),
+    h('label.check.field--wide', own, ' Count my own visits from this browser'),
+    h('p.field__help.field--wide', 'Off by default once you have logged in here, so your own checks do not inflate the numbers. This only affects this browser.'),
+    a.goatcounterCode && h('p.field--wide', h('a.btn.btn--ghost', { href: `https://${a.goatcounterCode}.goatcounter.com`, target: '_blank', rel: 'noopener' }, icon('external'), 'Open statistics dashboard')));
 }

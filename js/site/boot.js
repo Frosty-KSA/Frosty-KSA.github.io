@@ -5,6 +5,7 @@ import { renderHeader, renderFooter } from './header.js';
 import { h } from '../shared/dom.js';
 import { FONTS } from '../shared/schema.js';
 import { isolateTechTerms } from '../shared/markdown.js';
+import { countVisit } from './analytics.js';
 
 export async function boot(renderPage) {
   let doc;
@@ -30,6 +31,7 @@ export async function boot(renderPage) {
   isolateTechTerms(document.getElementById('main'));
   if (PREVIEW) document.body.append(h('div.preview-banner', { role: 'status' }, t('preview.banner')));
   document.documentElement.classList.add('is-ready');
+  try { countVisit(doc, { preview: PREVIEW }); } catch { /* statistics must never break the page */ }
 }
 
 function showLoadError() {

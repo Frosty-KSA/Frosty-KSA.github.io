@@ -80,7 +80,7 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 index.html projects.html project.html(?id=p_…) print.html 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
 css/        base.css cards.css home.css project.css chart.css print.css
 js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js share.js
-js/site/    theme-init.js boot.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
+js/site/    theme-init.js boot.js analytics.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
             project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
 data/       content.json version.json
 assets/     img/ models/ docs/ data/ cv/      (created by uploads)
@@ -120,7 +120,6 @@ skills, sections, strings, settings, media, history).
 - Never hand-edit between `<!-- og:auto -->` markers in index.html/projects.html, nor `p/`, `sitemap.xml` or the robots
   `Sitemap:` line: publish rewrites them from Settings (site address, SEO description, link preview image).
 - Public pages have a CSP meta tag (`script-src 'self'`); no inline scripts. Theme is set pre-paint by `js/site/theme-init.js`.
-  GoatCounter (Phase 3) must add its script/connect origins to the CSP of every page.
 - 404.html uses `<base href="/">` and root-absolute paths because GitHub Pages serves it at any depth.
 - `.md`, `.sec__head`, placeholders live in `css/base.css`; `[hidden]` is forced to `display:none`.
 - Light accent is `#C90D55` (5.15:1 on paper) — `#E0115F` failed WCAG AA for small text.
@@ -192,7 +191,11 @@ skills, sections, strings, settings, media, history).
       project.html), `sitemap.xml`, the `Sitemap:` line of robots.txt and the `<!-- og:auto -->` block (incl. canonical)
       of index.html/projects.html — same single commit, unchanged files not re-uploaded, stale share pages removed.
       Copy link copies `p/<id>/`; 404 page forwards a missing `p/<id>/` to the project.
-- [ ] GoatCounter
+- [x] GoatCounter (`js/site/analytics.js`, called at the end of `boot`): off until Settings → code is set. No GoatCounter
+      script: one image request to `https://<code>.goatcounter.com/count` (CSP `img-src https://*.goatcounter.com` on every
+      public page; script-src stays 'self'). Never counts preview, local/private hosts, DNT/GPC, or a browser that logged
+      into admin (`localStorage.skipgc`, switch in Settings). webdriver → b=153 (ignored by GoatCounter). Settings section with
+      setup steps; dashboard link.
 - [ ] Repo size details
 - [ ] README
 

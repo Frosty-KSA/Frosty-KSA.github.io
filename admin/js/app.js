@@ -53,6 +53,8 @@ export async function connect() {
     const access = await verifyAccess(state.api, state.cfg.branch);
     state.pagesAccess = access.pages;
     state.repoInfo = access.repo;
+    // the owner's own visits are not counted in GoatCounter on this browser (changeable in Settings)
+    try { if (localStorage.getItem('skipgc') === null) localStorage.setItem('skipgc', '1'); } catch { /* storage blocked */ }
   } catch (e) {
     if (e.kind === 'network') return showFatal('No connection to GitHub', describeError(e), connect);
     return renderLogin(app, { error: e, onSuccess: connect });

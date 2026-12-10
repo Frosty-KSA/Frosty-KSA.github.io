@@ -71,8 +71,15 @@ export function render({ go }) {
         h('p', 'Editing ', h('b', `${state.cfg.owner}/${state.cfg.repo}`), ` · branch ${state.cfg.branch}`),
         state.pagesAccess === 'missing-permission' && h('p.warn', icon('alert'), ' Your token cannot read GitHub Pages status, so deploy progress will not be shown. Add “Pages: Read” to the token to see it.'),
         state.pagesAccess === 'disabled' && h('p.warn', icon('alert'), ' GitHub Pages does not seem to be enabled for this repository.'),
-        h('p.muted', 'Analytics (GoatCounter) arrives in phase 3.'),
+        statsLine(),
       ])));
+}
+
+/** GoatCounter: link to the statistics dashboard, or where to turn it on. */
+function statsLine() {
+  const code = state.doc.settings?.analytics?.goatcounterCode;
+  if (!code) return h('p.muted', 'Visitor statistics are off. ', h('a', { href: '#/settings' }, 'Set up GoatCounter in Settings'), '.');
+  return h('p', h('a.btn.btn--ghost', { href: `https://${code}.goatcounter.com`, target: '_blank', rel: 'noopener' }, icon('external'), 'Visitor statistics (GoatCounter)'));
 }
 
 /** "N unused files (size)" + a button that opens the clean-up list (deletion is confirmed there). */
