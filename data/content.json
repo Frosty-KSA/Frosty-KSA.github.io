@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T08:31:56.824Z",
+  "updatedAt": "2026-12-10T22:42:52.125Z",
   "settings": {
     "name": {
       "en": "Mohammed Hashem"
@@ -41,8 +41,8 @@
     },
     "theme": {
       "defaultMode": "system",
-      "accentDark": "#FF2D78",
-      "accentLight": "#C90D55",
+      "accentDark": "#2ED5FF",
+      "accentLight": "#0D5FC9",
       "fontHeading": "Archivo",
       "fontBody": "Archivo",
       "fontMono": "JetBrains Mono"
@@ -367,6 +367,45 @@
     "project.gallery": {
       "en": "Gallery"
     },
+    "project.compare": {
+      "en": "Before / after"
+    },
+    "compare.before": {
+      "en": "Before"
+    },
+    "compare.after": {
+      "en": "After"
+    },
+    "compare.slider": {
+      "en": "Drag to compare before and after"
+    },
+    "compare.value": {
+      "en": "{n}% {before}, {after} on the right"
+    },
+    "project.charts": {
+      "en": "Data"
+    },
+    "chart.table": {
+      "en": "Show the numbers as a table"
+    },
+    "chart.rows": {
+      "en": "{n} of {total} rows shown"
+    },
+    "chart.keys": {
+      "en": "Lines (tap to show or hide)"
+    },
+    "chart.keyHelp": {
+      "en": "Use the arrow keys to read the values."
+    },
+    "chart.loading": {
+      "en": "Loading data…"
+    },
+    "chart.error": {
+      "en": "The data for this chart could not be loaded."
+    },
+    "chart.empty": {
+      "en": "No data to show."
+    },
     "project.models": {
       "en": "3D model"
     },
@@ -378,6 +417,12 @@
     },
     "project.error3d": {
       "en": "The 3D model could not be loaded."
+    },
+    "project.preparing3d": {
+      "en": "Preparing the 3D model…"
+    },
+    "project.cancel3d": {
+      "en": "Cancel"
     },
     "project.wireframe": {
       "en": "Wireframe"
@@ -411,6 +456,69 @@
     },
     "project.notFound": {
       "en": "This project could not be found."
+    },
+    "print.button": {
+      "en": "Save as PDF"
+    },
+    "print.title": {
+      "en": "Portfolio PDF"
+    },
+    "print.save": {
+      "en": "Save as PDF / Print"
+    },
+    "print.help": {
+      "en": "In the print window, choose “Save as PDF” as the printer."
+    },
+    "print.projects": {
+      "en": "Projects"
+    },
+    "print.sections": {
+      "en": "Include"
+    },
+    "print.all": {
+      "en": "All"
+    },
+    "print.none": {
+      "en": "None"
+    },
+    "print.generated": {
+      "en": "Generated {date}"
+    },
+    "print.website": {
+      "en": "Website"
+    },
+    "print.online": {
+      "en": "Online"
+    },
+    "print.model3d": {
+      "en": "Interactive 3D model"
+    },
+    "print.video": {
+      "en": "Video"
+    },
+    "print.more": {
+      "en": "More online"
+    },
+    "print.placeholders": {
+      "en": "{n} unfinished placeholder(s) will appear in the PDF."
+    },
+    "print.about": {
+      "en": "About"
+    },
+    "print.awards": {
+      "en": "Awards"
+    },
+    "print.timeline": {
+      "en": "Experience"
+    },
+    "print.skills": {
+      "en": "Skills"
+    },
+    "print.certificates": {
+      "en": "Certificates"
+    },
+    "print.contact": {
+      "en": "Contact"
     },
     "media.placeholder": {
       "en": "Image coming soon"
