@@ -9,6 +9,7 @@ import { uploadFile } from '../upload.js';
 import { imageSize, pairProblems, alignDialog } from '../ui/align.js';
 import { openDialog } from '../ui/dialog.js';
 import { toast } from '../ui/toast.js';
+import { offerDelete } from '../ui/cleanup.js';
 
 export const emptyComparison = () => ({ id: newId('cmp'), before: '', after: '', alt: { en: '' }, labelBefore: { en: 'Before' }, labelAfter: { en: 'After' }, caption: { en: '' } });
 
@@ -34,8 +35,10 @@ async function align(c, rerender) {
   const name = `${c.after.split('/').pop().replace(/-[0-9a-f]{8}\.\w+$/, '').replace(/\.\w+$/, '')}-aligned.${c.after.split('.').pop()}`;
   const path = await uploadFile(new File([blob], name, { type: blob.type }), 'image', { alt: state.doc.assets?.[c.after]?.alt?.en || c.alt?.en || 'Aligned comparison image', askAlt: false, quality: 'original' });
   if (!path) return;
+  const old = c.after;
   c.after = path; touch(); rerender();
-  toast('Aligned copy saved and used as the “after” image. The original stays in Media (delete it there if unused).', { kind: 'success', timeout: 8000 });
+  toast('Aligned copy saved and used as the “after” image.', { kind: 'success' });
+  offerDelete(old);
 }
 
 export function comparePanel(p) {

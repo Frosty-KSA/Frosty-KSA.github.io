@@ -50,9 +50,11 @@ export function chooseExisting(kind) {
 export function assetField(obj, key, label, kind, { help = '', altTarget = null, onChange, imageHint = 'photo' } = {}) {
   const box = h('div.asset-field');
   const set = (path) => {
+    const old = obj[key];
     obj[key] = path || '';
     if (path && altTarget && !altTarget.en) altTarget.en = state.doc.assets?.[path]?.alt?.en || '';
     touch(); render(); onChange?.(obj[key]);
+    if (old && old !== obj[key]) import('./cleanup.js').then((m) => m.offerDelete(old));
   };
   const render = () => {
     const path = obj[key];

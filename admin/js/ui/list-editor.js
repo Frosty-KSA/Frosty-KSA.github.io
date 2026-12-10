@@ -29,6 +29,7 @@ export function listEditor(o) {
         const idx = o.items.indexOf(item);
         if (idx >= 0) o.items.splice(idx, 1);
         touch(); rerender(); o.afterDelete?.(item);
+        import('./cleanup.js').then((m) => m.offerDelete([...m.assetsIn(item)]));
       };
       const up = h('button.icon-btn', { type: 'button', 'aria-label': 'Move up', title: 'Move up', disabled: i === 0, onclick: () => move(i, i - 1) }, '↑');
       const down = h('button.icon-btn', { type: 'button', 'aria-label': 'Move down', title: 'Move down', disabled: i === o.items.length - 1, onclick: () => move(i, i + 1) }, '↓');

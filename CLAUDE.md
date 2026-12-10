@@ -177,7 +177,8 @@ skills, sections, strings, settings, media, history).
 - [x] Improved 3D loading: size on the View 3D button, viewer code warms up on hover/focus/touch, Downloading % →
       Preparing stages, Cancel (AbortController); admin shows size + triangle count (warns > 500k) and renders a
       preview PNG from the STL (`admin/js/ui/stl-preview.js`)
-- [ ] Unused-file clean-up (basic tool done in Phase 1; extend)
+- [x] Unused-file clean-up: `admin/js/ui/cleanup.js` — after Remove/Replace/list-item delete/align, a toast offers to
+      delete a file that just became unused (confirm dialog, never automatic); dashboard shows unused count + Review
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
 
 ## Session log

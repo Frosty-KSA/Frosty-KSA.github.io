@@ -42,7 +42,7 @@ async function deleteFile(path, rerender) {
   rerender();
 }
 
-async function cleanUp(rerender) {
+export async function cleanUp(rerender) {
   const refs = collectAssetRefs(state.doc);
   const unused = listAssets().filter((p) => !refs.has(p));
   if (!unused.length) { toast('No unused files. Everything uploaded is used somewhere.', { kind: 'success' }); return; }

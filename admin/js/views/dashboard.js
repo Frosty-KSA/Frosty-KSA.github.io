@@ -5,6 +5,8 @@ import { REPO_WARN_BYTES } from '../../../js/shared/schema.js';
 import { state, isDirty, changeSummary } from '../state.js';
 import { describePath } from '../paths.js';
 import { fmtBytes } from '../upload.js';
+import { unusedAssets } from '../ui/cleanup.js';
+import { assetSize } from '../ui/asset-picker.js';
 import { siteUrl } from '../config.js';
 
 /** Every localized text still containing [PLACEHOLDER…], with where it is. */
@@ -61,6 +63,7 @@ export function render({ go }) {
         h('div.meter', { role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 1024, 'aria-valuenow': Math.round(repoBytes / 1048576), 'aria-label': 'Repository size' },
           h('span', { style: { width: `${Math.min(100, (repoBytes / (1024 * 1048576)) * 100)}%` } })),
         h('p.muted', 'GitHub Pages sites should stay under 1 GB. Delete unused files in Media to free space.'),
+        unusedLine(),
         repoBytes > REPO_WARN_BYTES && h('p.warn', icon('alert'), ' The repository is getting large. Remove unused or oversized files.'),
       ]),
       card('Connection', [
@@ -69,4 +72,13 @@ export function render({ go }) {
         state.pagesAccess === 'disabled' && h('p.warn', icon('alert'), ' GitHub Pages does not seem to be enabled for this repository.'),
         h('p.muted', 'Analytics (GoatCounter) arrives in phase 3.'),
       ])));
+}
+
+/** "N unused files (size)" + a button that opens the clean-up list (deletion is confirmed there). */
+function unusedLine() {
+  const unused = unusedAssets();
+  if (!unused.length) return h('p', icon('check'), ' No unused files.');
+  const bytes = unused.reduce((n, p) => n + assetSize(p), 0);
+  return h('p.unused-line', icon('alert'), ` ${unused.length} uploaded file${unused.length === 1 ? ' is' : 's are'} not used anywhere (${fmtBytes(bytes)}). `,
+    h('button.btn.btn--sm', { type: 'button', onclick: async () => { const { cleanUp } = await import('./media.js'); await cleanUp(() => dispatchEvent(new HashChangeEvent('hashchange'))); } }, 'Review unused files…'));
 }
