@@ -213,3 +213,10 @@ skills, sections, strings, settings, media, history).
 - 2026-12-10: Phase 2 built (slider, CSV charts, templates, image quality, 3D loading, clean-up) + PDF embeds now mount lazily.
   Full suite 257 pass / 0 fail incl. real portfolio-test; Lighthouse real pages mobile 94–96 / desktop 99–100, a11y 100.
   Real E2E on portfolio-test (admin in browser → publish → live pages) 20/0. Phase 2 approved; Phase 3 started.
+- 2026-12-10: Phase 3 built (print/PDF, share pages + sitemap + OG on publish/restore, GoatCounter, storage card, README).
+  Full suite 315 checks incl. real portfolio-test API 28/0 + admin 5/0 (one test-script timing flaw in 3e fixed → 9/0);
+  real Phase 3 E2E on live portfolio-test 23/24, the failing check had no media to print (suite 7 had restored older
+  content) → media republished (Phase 2 real script 20/0) and the live print page verified with photo, comparison, chart
+  and a 3-page PDF. Lighthouse mobile 94–96 / desktop 99–100, a11y 100 (print.html SEO 63 = intended noindex).
+  Note: real suites change portfolio-test content (restore) — run media-dependent live checks after them.
+  Awaiting owner approval of Phase 3.
