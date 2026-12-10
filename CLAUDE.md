@@ -14,6 +14,9 @@ the next starts.
 - Wherever a placement is shown, the national result appears alongside the regional one when there is one
   (cards, timeline, project results, awards `note`). Unit test enforces it.
 - Never invent projects, achievements, numbers or text. Missing content = clearly marked `[PLACEHOLDER: …]`.
+  The PUBLIC site never shows them: `js/shared/public-content.js` `forPublic()` strips markers on load (data.js, not in
+  preview), drops lines/headings/items left empty; projects without an image get a designed trace cover, no hero box on the
+  project page, CV button only once a CV file exists. Preview (`?preview=1`) still shows every marker for the owner.
 - Never recover/reuse the old site. Never commit `/references` (git-ignored; design inspiration only).
 - No orange anywhere in the colour scheme. Do not copy landonorris.com layout/branding/text/colours.
 - No external CDNs: every library lives in `/lib/<name>-<version>/` (pinned). Fonts are self-hosted in `/fonts`.
@@ -79,7 +82,7 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 ```
 index.html projects.html project.html(?id=p_…) print.html 404.html README.md sitemap.xml p/<id>/ (generated) robots.txt _config.yml favicon.svg .gitignore .gitattributes
 css/        base.css cards.css home.css project.css chart.css print.css
-js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js share.js
+js/shared/  public-content.js schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js share.js
 js/site/    theme-init.js boot.js analytics.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
             project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
 data/       content.json version.json
@@ -182,7 +185,7 @@ skills, sections, strings, settings, media, history).
       preview PNG from the STL (`admin/js/ui/stl-preview.js`)
 - [x] Unused-file clean-up: `admin/js/ui/cleanup.js` — after Remove/Replace/list-item delete/align, a toast offers to
       delete a file that just became unused (confirm dialog, never automatic); dashboard shows unused count + Review
-### Phase 3 (started 2026-12-10)
+### Phase 3 — **APPROVED 2026-12-10**, merged dev → main (site live)
 - [x] print.html PDF export (`js/site/print-page.js` toolbar + `print-doc.js` builder, `css/print.css`): pick projects and
       sections (?ids=, ?sections=, ?auto=1), static chart/comparison/3D-link versions, A4 page breaks, real text.
       Links in the PDF use Settings → Site address. Buttons: project page, projects page, admin dashboard (preview).
@@ -220,5 +223,8 @@ skills, sections, strings, settings, media, history).
   and a 3-page PDF. Lighthouse mobile 94–96 / desktop 99–100, a11y 100 (print.html SEO 63 = intended noindex).
   Note: real suites change portfolio-test content (restore) — run media-dependent live checks after them.
   Rerun from a clean state (test repo code reset to dev, start state checked: test project has photo/comparison/chart,
-  GoatCounter off, fresh browser): real Phase 3 E2E 24/24, no admin console errors. Awaiting owner approval of Phase 3;
-  owner will send tagline + bio before the merge to main.
+  GoatCounter off, fresh browser): real Phase 3 E2E 24/24, no admin console errors.
+- 2026-12-10: Owner's tagline ("…who loves anything aerodynamic.") + bio added verbatim. Placeholders hidden on the public site
+  (forPublic + trace covers); found and fixed project pages printing "null"/"false" for empty blocks (replaceChildren).
+  Local suites 343/0 incl. new hide check 56/0 (every public page, 1440 dark + 390 light, preview still marked, filled items
+  appear). Phase 3 approved by owner; dev merged into main.
