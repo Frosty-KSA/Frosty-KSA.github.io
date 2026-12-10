@@ -19,9 +19,15 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
 });
 
 /** Render markdown to sanitized HTML. Headings are shifted down (# → h2) so the page keeps one h1. */
-export function renderMarkdown(md) {
+/**
+ * topLevel: heading level the biggest heading in the text becomes, so the page outline stays in order
+ * (2 when the text follows the page's h1 directly, 3 inside a section that has its own h2).
+ */
+export function renderMarkdown(md, { topLevel = 3 } = {}) {
   if (!md) return '';
-  const shifted = String(md).replace(/^(#{1,5})\s/gm, (m, h) => `#${h} `);
+  const levels = [...String(md).matchAll(/^(#{1,6})\s/gm)].map((m) => m[1].length);
+  const shift = levels.length ? topLevel - Math.min(...levels) : 0;
+  const shifted = String(md).replace(/^(#{1,6})\s/gm, (m, h) => `${'#'.repeat(Math.min(6, Math.max(1, h.length + shift)))} `);
   const html = marked.parse(shifted);
   const safe = DOMPurify.sanitize(html, { ...ALLOWED, ADD_ATTR: ['target', 'rel'] });
   // Make unfilled placeholders stand out (text is already escaped, so this cannot inject markup)

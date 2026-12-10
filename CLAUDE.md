@@ -124,6 +124,11 @@ skills, sections, strings, settings, media, history).
 - Admin in a browser without real GitHub: `node tests/mock-github/run.mjs 8787`, rebuild the test site (its admin CSP
   allows 127.0.0.1), log in with token `good-token`, Repository settings → owner `test-owner`, repo `test-repo`, API `http://127.0.0.1:8787`.
 - `loc()` fields mutate `obj[key].en` in place (other code keeps references to the localized objects).
+- Real GitHub test (only Frosty-KSA/portfolio-test, token `PORTFOLIO_TEST_TOKEN` in .env): `node tests/real/portfolio-test.mjs --run`.
+  Without `--run` it does nothing, because `node --test tests/` picks the file up.
+- `tests/serve.mjs` gzips text like GitHub Pages does (Lighthouse is meaningless without it).
+- Each public page has `<link rel="modulepreload">` for its whole static import graph — update them when imports change.
+- `renderMarkdown(md, { topLevel })`: biggest heading becomes h<topLevel> (2 on the project page, 3 inside sections).
 - Test site with fake media: `node tests/make-test-site.mjs && node tests/serve.mjs 8090 tests/.tmp/site` (git-ignored).
 
 ## Testing rules
@@ -149,11 +154,11 @@ skills, sections, strings, settings, media, history).
 - [x] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
 - [x] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
 - [x] Admin: history + non-destructive restore
-- [ ] Phase 1 tests (unit, mock API, visual, Lighthouse) + report to owner
+- [x] Phase 1 tests (unit, mock API, visual, Lighthouse, real portfolio-test E2E) + report to owner — awaiting approval
 ### Phase 2 — before/after slider, smart CSV charts, templates, image quality options, ASCII→binary STL, unused-file cleanup
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
 
 ## Session log
 - 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),
   a separate editable `cardText` per project, and every piece of site text editable in admin.
-- 2026-12-10: Admin panel built and tested against the mock API (30 unit+e2e tests and a headless-browser click-through, all pass); Lighthouse + real portfolio-test E2E still to do.
+- 2026-12-10: Admin panel built and tested against the mock API (30 unit+e2e tests and a headless-browser click-through, all pass); then real portfolio-test E2E 28/28 + browser publish, Lighthouse mobile 95–96 / desktop 99–100, a11y/BP/SEO 100.

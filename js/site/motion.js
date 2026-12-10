@@ -11,11 +11,12 @@ export function initReveal(root = document) {
   els.forEach((e) => io.observe(e));
 }
 
-/** Split text into letters for the hero entrance; the parent keeps an aria-label with the real word. */
+/** Split text into letters for the hero entrance; screen readers get the whole word from a hidden copy. */
 export function splitLetters(el, delayStart = 0) {
   const word = el.textContent;
-  el.setAttribute('aria-label', word);
-  el.replaceChildren(...[...word].map((c, i) => {
+  const label = document.createElement('span');
+  label.className = 'sr-only'; label.textContent = word;
+  el.replaceChildren(label, ...[...word].map((c, i) => {
     const s = document.createElement('span');
     s.className = 'ch'; s.setAttribute('aria-hidden', 'true'); s.textContent = c === ' ' ? ' ' : c;
     s.style.transitionDelay = `${delayStart + i * 32}ms`;

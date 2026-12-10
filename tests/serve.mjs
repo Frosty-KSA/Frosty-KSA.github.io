@@ -6,6 +6,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
+import { gzipSync } from 'node:zlib';
 
 const ROOT = resolve(process.argv[3] || fileURLToPath(new URL('..', import.meta.url)));
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
@@ -27,8 +28,14 @@ createServer(async (req, res) => {
       if (!path.endsWith('/')) { res.writeHead(301, { Location: path + '/' }).end(); return; }
       file = join(file, 'index.html');
     }
-    const body = await readFile(file);
-    res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    let body = await readFile(file);
+    const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
+    const headers = { 'Content-Type': type, 'Cache-Control': 'no-store' };
+    // GitHub Pages gzips text files; do the same so performance tests measure what visitors get.
+    if (/text|json|javascript|svg|xml/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+      body = gzipSync(body); headers['Content-Encoding'] = 'gzip'; headers.Vary = 'Accept-Encoding';
+    }
+    res.writeHead(200, headers);
     res.end(body);
   } catch {
     const page = await readFile(join(ROOT, '404.html')).catch(() => null);

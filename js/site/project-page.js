@@ -72,7 +72,7 @@ function body(doc, p) {
   };
   const md = loc(p.body);
   return h('div.proj-body.wrap',
-    h('article.proj-text.md.reveal', { html: md ? renderMarkdown(md) : '' }),
+    h('article.proj-text.md.reveal', { html: md ? renderMarkdown(md, { topLevel: 2 }) : '' }),
     h('aside.proj-aside.reveal',
       results.length ? h('section', h('h2.mono', t('project.results')), h('ol.results', { role: 'list' }, results.map((r) => h('li', ph(r.text))))) : null,
       stats.length ? h('section', h('h2.mono', t('project.stats')), h('dl.stats', stats.map((s) => h('div',

@@ -19,7 +19,8 @@ export function mediaBox(asset, alt, { cls = 'card__media', eager = false, sizes
     : h('div.media-ph.mono', { role: 'img', 'aria-label': t('media.placeholder') }, t('media.placeholder')));
 }
 
-export function projectCard(doc, p, index) {
+/** headingLevel: 2 where the card follows the page's h1 directly (projects page), else 3. */
+export function projectCard(doc, p, index, { headingLevel = 3 } = {}) {
   const status = p.status !== 'published' ? h('span.badge.badge--draft', p.status) : null;
   return h('a.card', { href: projectUrl(p), dataset: { id: p.id } },
     h('div.card__in',
@@ -29,7 +30,7 @@ export function projectCard(doc, p, index) {
         h('span', [categoryLabel(doc, p.primaryCategory), loc(p.period)].filter(Boolean).join(' · ')),
         loc(p.statusNote) && h('span', `· ${loc(p.statusNote)}`),
         status),
-      h('h3.card__t', loc(p.title)),
+      h(`h${headingLevel}.card__t`, loc(p.title)),
       loc(p.cardText) && h('p.card__d', loc(p.cardText)),
       h('span.card__go.mono', t('card.view'), icon('arrow')),
     ));

@@ -33,8 +33,8 @@ export function renderHeader(doc) {
   const menuBtn = h('button.sq', { type: 'button', 'aria-label': t('nav.menu'), 'aria-expanded': 'false', 'aria-controls': 'site-menu' }, icon('menu'));
 
   header.replaceChildren(
-    h('a.mark', { href: pageUrl('./index.html'), 'aria-label': `${name} — ${t('nav.home')}` },
-      h('span.mark__a', words.join(' ')), last && h('span.mark__b', last)),
+    h('a.mark', { href: pageUrl('./index.html') },
+      h('span.mark__a', words.join(' ')), last && ' ', last && h('span.mark__b', last), h('span.sr-only', ` — ${t('nav.home')}`)),
     h('div.top__actions',
       contact && h('a.pill', { href: contact }, t('header.cta')),
       themeBtn, menuBtn),

@@ -25,7 +25,7 @@ boot((doc) => {
     if (cat && !cats.some((c) => c.id === cat)) cat = '';
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
     const list = projects.filter((p) => !cat || inCat(p, cat));
-    grid.replaceChildren(...list.map((p, i) => projectCard(doc, p, i)));
+    grid.replaceChildren(...list.map((p, i) => projectCard(doc, p, i, { headingLevel: 2 })));
     empty.hidden = list.length > 0;
     if (push) {
       const url = new URL(location.href);
