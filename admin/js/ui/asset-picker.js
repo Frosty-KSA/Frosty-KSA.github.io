@@ -70,6 +70,6 @@ export function assetField(obj, key, label, kind, { help = '', altTarget = null,
   };
   render();
   return h('div.field', h('span.field__label', label), box,
-    h('p.field__help', help || (kind === 'image' ? 'PNG, JPEG, WebP or GIF. Location and camera data are removed automatically; quality is kept.' : kind === 'model' ? 'STL (ASCII files are converted to smaller binary STL automatically, without changing the shape).' : 'PDF.')),
+    h('p.field__help', help || (kind === 'image' ? 'PNG, JPEG, WebP or GIF. Location and camera data are removed automatically; quality is kept.' : kind === 'model' ? 'STL (ASCII files are converted to smaller binary STL automatically, without changing the shape).' : kind === 'csv' ? 'CSV or TXT (comma, semicolon or tab separated; decimal commas are fine).' : 'PDF.')),
     h('p.field__help.muted', '“Remove” only unlinks the file here. Delete files completely in Media.'));
 }

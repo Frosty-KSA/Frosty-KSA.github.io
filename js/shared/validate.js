@@ -93,6 +93,22 @@ export function validateProject(p, i, c, doc) {
       c.warn(`${C}.after`, 'The two images have different shapes, so the slider will not line up. Use “Crop & align” in the admin.');
     }
   });
+  (p.charts || []).forEach((ch, j) => {
+    const C = `${P}.charts[${j}]`;
+    if (!ch?.asset) c.err(`${C}.asset`, 'Chart has no CSV file.');
+    else if (!/\.(csv|txt)$/i.test(ch.asset)) c.err(`${C}.asset`, 'Chart data must be a .csv or .txt file.');
+    checkAsset(c, `${C}.asset`, ch?.asset, assets);
+    checkLoc(c, `${C}.title`, ch?.title, { required: true, label: 'Chart title' });
+    checkLoc(c, `${C}.caption`, ch?.caption, { label: 'caption' });
+    if (!ch?.x?.key) c.err(`${C}.x.key`, 'Choose which column goes along the bottom (x-axis).');
+    checkLoc(c, `${C}.x.label`, ch?.x?.label, { label: 'x-axis label' });
+    const series = Array.isArray(ch?.series) ? ch.series : [];
+    if (!series.length) c.err(`${C}.series`, 'Choose at least one column to draw as a line.');
+    if (series.length > 5) c.err(`${C}.series`, 'At most 5 lines per chart (more cannot be told apart). Split it into two charts.');
+    series.forEach((sr, k) => { if (!sr?.key) c.err(`${C}.series[${k}].key`, 'Line has no column.'); checkLoc(c, `${C}.series[${k}].name`, sr?.name, { required: true, label: 'Line name' }); });
+    const units = new Set(series.map((sr) => sr?.unit || ''));
+    if (units.size > 1) c.warn(`${C}.series`, `The lines use different units (${[...units].map((u) => u || 'none').join(', ')}) but share one axis. Consider one chart per unit.`);
+  });
   (p.documents || []).forEach((d, j) => { if (!d?.asset) c.err(`${P}.documents[${j}].asset`, 'Document has no PDF file.'); checkAsset(c, `${P}.documents[${j}].asset`, d?.asset, assets); });
   (p.videos || []).forEach((v, j) => {
     const V = `${P}.videos[${j}]`;

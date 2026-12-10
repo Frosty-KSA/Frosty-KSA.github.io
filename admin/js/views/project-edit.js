@@ -12,7 +12,7 @@ import { siteUrl } from '../config.js';
 export function render({ params, go }) {
   const p = state.doc.projects.find((x) => x.id === params[0]);
   if (!p) return h('div.view', h('h1', 'Project not found'), h('p', 'It may have been deleted.'), h('a.btn', { href: '#/projects' }, 'Back to projects'));
-  for (const k of ['results', 'stats', 'tools', 'gallery', 'comparisons', 'models', 'documents', 'videos', 'related', 'links', 'categories']) if (!Array.isArray(p[k])) p[k] = [];
+  for (const k of ['results', 'stats', 'tools', 'gallery', 'comparisons', 'charts', 'models', 'documents', 'videos', 'related', 'links', 'categories']) if (!Array.isArray(p[k])) p[k] = [];
   p.hero ||= { asset: '', alt: { en: '' } };
 
   const titleEl = h('h1', p.title?.en || 'Untitled project');

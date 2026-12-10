@@ -63,7 +63,7 @@ projects[{ id "p_xxxxxxxx" (permanent), slug, status published|draft|hidden, fea
            models[{id,asset,preview,alt*,title*}], documents[{id,asset,title*}],
            videos[{id,provider youtube|vimeo,videoId,title*}],
            comparisons[{id,before,after,alt*,labelBefore*,labelAfter*,caption*}]   (alt required; shape mismatch = warning)
-           charts[{id,asset,title*,x{label*,unit},series[{key,name*,unit,visible}]}] (Phase 2)
+           charts[{id,asset(csv),title*,caption*,x{key,label*,unit},series[{key,name*,unit,visible}]}]  (≤5 series, one y-axis)
            related[ids], links[{id,label*,url}] }]
 timeline[{id,status,period*,title*,org*,body*,projectId}]
 awards[{id,status,date*,title*,event*,note*,projectId}]   (note = result shown alongside, e.g. national)
@@ -130,6 +130,9 @@ skills, sections, strings, settings, media, history).
   Without `--run` it does nothing, because `node --test tests/` picks the file up.
 - `tests/serve.mjs` gzips text like GitHub Pages does (Lighthouse is meaningless without it).
 - Each public page has `<link rel="modulepreload">` for its whole static import graph — update them when imports change.
+- Chart colours: 5 fixed slots `--s1..--s5` in `css/chart.css`, validated (dataviz skill validator) for CVD separation and
+  3:1 contrast on the panel colour, per theme. Never add a 6th generated colour; a series keeps its slot when others hide.
+  `.mono` uppercases text — never use it on anything containing units (mN vs MN).
 - `renderMarkdown(md, { topLevel })`: biggest heading becomes h<topLevel> (2 on the project page, 3 inside sections).
 - Deploy status: real GitHub sometimes labels a Pages build with the PREVIOUS commit and cancels builds of commits
   pushed seconds apart ("errored"). `watchDeploy` therefore matches by commit OR build created after the publish
@@ -163,7 +166,9 @@ skills, sections, strings, settings, media, history).
 ### Phase 2 (started 2026-12-10)
 - [x] Before/after slider (site `js/site/compare.js`, LTR island, range input for keyboard) + admin editor with
       size/shape check and Crop & align (`admin/js/ui/align.js`, `views/project-compare.js`)
-- [ ] Smart CSV charts
+- [x] Smart CSV charts: parser `js/shared/csv.js` (delimiter, decimal comma, units in header/units row/cells, comments,
+      bad rows with line numbers), own SVG renderer `js/shared/chart.js` (shared by site + admin preview), site
+      `js/site/charts.js` (lazy CSV fetch), styles `css/chart.css`, admin `views/project-charts.js`
 - [ ] Templates
 - [ ] Image quality options
 - [ ] Improved 3D loading (ASCII→binary STL already done in Phase 1)

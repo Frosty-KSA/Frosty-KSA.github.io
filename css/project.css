@@ -135,3 +135,4 @@
 .cmp__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; } /* keyboard + screen readers; pointer handled by the stage */
 .cmp__stage:has(.cmp__range:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cmp figcaption { color: var(--muted); font-size: 14px; }
+

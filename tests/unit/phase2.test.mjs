@@ -39,3 +39,53 @@ test('pairProblems: shape mismatch, size mismatch, and a perfect pair', () => {
   assert.deepEqual(pairProblems({ w: 1600, h: 900 }, { w: 1600, h: 900 }), []);
   assert.deepEqual(pairProblems(null, { w: 1, h: 1 }), []);
 });
+
+// ---- charts ----
+import { niceTicks } from '../../js/shared/chart.js';
+import { parseCsv } from '../../js/shared/csv.js';
+
+const withChart = (ch) => {
+  const d = seed();
+  d.assets['assets/data/x.csv'] = { alt: { en: '' }, kind: 'csv' };
+  d.projects[0].charts = [{ id: 'ch1', asset: 'assets/data/x.csv', title: { en: 'Drag vs speed' }, caption: { en: '' },
+    x: { key: 'v', label: { en: 'Speed' }, unit: 'm/s' }, series: [{ key: 'd', name: { en: 'Drag' }, unit: 'N', visible: true }], ...ch }];
+  return validateContent(d);
+};
+
+test('charts: a complete chart is valid', () => {
+  const r = withChart({});
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+});
+
+test('charts: missing file, title, x column or lines block publishing; >5 lines blocked; mixed units warn', () => {
+  const has = (r, path) => r.errors.some((e) => e.path === path);
+  assert.ok(has(withChart({ asset: '' }), 'projects[0].charts[0].asset'));
+  assert.ok(has(withChart({ asset: 'assets/img/a.png' }), 'projects[0].charts[0].asset'));
+  assert.ok(has(withChart({ title: { en: '' } }), 'projects[0].charts[0].title.en'));
+  assert.ok(has(withChart({ x: { key: '', label: { en: '' }, unit: '' } }), 'projects[0].charts[0].x.key'));
+  assert.ok(has(withChart({ series: [] }), 'projects[0].charts[0].series'));
+  const six = Array.from({ length: 6 }, (_, i) => ({ key: `s${i}`, name: { en: `S${i}` }, unit: 'N' }));
+  assert.ok(has(withChart({ series: six }), 'projects[0].charts[0].series'));
+  const mixed = withChart({ series: [{ key: 'a', name: { en: 'A' }, unit: 'N' }, { key: 'b', name: { en: 'B' }, unit: '' }] });
+  assert.equal(mixed.ok, true);
+  assert.ok(mixed.warnings.some((w) => w.path === 'projects[0].charts[0].series' && /different units/.test(w.msg)));
+});
+
+test('niceTicks: round steps that cover the data', () => {
+  const a = niceTicks(5, 30, 5);
+  assert.deepEqual([a.lo, a.hi, a.step, a.dec], [5, 30, 5, 0]);
+  const b = niceTicks(0.391, 0.415, 5);
+  assert.ok(b.lo <= 0.391 && b.hi >= 0.415 && b.ticks.length >= 3 && b.ticks.length <= 8, JSON.stringify(b));
+  assert.equal(b.dec, 3);
+  const c = niceTicks(2, 2, 5); // flat line still gets a range
+  assert.ok(c.lo < 2 && c.hi > 2);
+});
+
+test('test-site CSV: European format, units row, bad row reported', () => {
+  const rows = ['# test', 'Velocity;Drag', 'm/s;N', '5;0,5', '12;oops', '', '6;0,7'];
+  const r = parseCsv(rows.join('\r\n'));
+  assert.equal(r.delimiter, ';'); assert.equal(r.decimalComma, true); assert.equal(r.headerRows, 2);
+  assert.deepEqual(r.columns.map((c) => [c.key, c.unit]), [['velocity', 'm/s'], ['drag', 'N']]);
+  assert.deepEqual(r.rows, [[5, 0.5], [6, 0.7]]);
+  assert.deepEqual(r.bad.map((b) => b.line), [5]);
+});

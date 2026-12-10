@@ -7,6 +7,7 @@ import { listEditor } from '../ui/list-editor.js';
 import { assetField } from '../ui/asset-picker.js';
 import { pickAndUpload } from '../upload.js';
 import { comparePanel } from './project-compare.js';
+import { chartsPanel } from './project-charts.js';
 
 const KIND_LABEL = { photo: 'Photo', cfd: 'CFD result', screenshot: 'Screenshot / drawing' };
 
@@ -93,6 +94,7 @@ export function mediaPanels(p) {
       loc(p.hero, 'alt', 'Cover alt text', { help: 'Required when a cover image is set.' })])),
     section('Gallery', h('p.field__help', 'Opens in a full-screen viewer on the site. Drag to reorder.'), gallery, addMany),
     comparePanel(p),
+    chartsPanel(p),
     section('3D models', h('p.field__help', 'Visitors see the preview image first; the 3D viewer only downloads when they press “View 3D”.'), models),
     section('Documents (PDF)', docs),
     section('Videos', videos),
