@@ -219,4 +219,6 @@ skills, sections, strings, settings, media, history).
   content) → media republished (Phase 2 real script 20/0) and the live print page verified with photo, comparison, chart
   and a 3-page PDF. Lighthouse mobile 94–96 / desktop 99–100, a11y 100 (print.html SEO 63 = intended noindex).
   Note: real suites change portfolio-test content (restore) — run media-dependent live checks after them.
-  Awaiting owner approval of Phase 3.
+  Rerun from a clean state (test repo code reset to dev, start state checked: test project has photo/comparison/chart,
+  GoatCounter off, fresh browser): real Phase 3 E2E 24/24, no admin console errors. Awaiting owner approval of Phase 3;
+  owner will send tagline + bio before the merge to main.
