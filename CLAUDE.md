@@ -62,7 +62,7 @@ projects[{ id "p_xxxxxxxx" (permanent), slug, status published|draft|hidden, fea
            hero{asset,alt*}, gallery[{id,asset,alt*,caption*,kind photo|cfd|screenshot}],
            models[{id,asset,preview,alt*,title*}], documents[{id,asset,title*}],
            videos[{id,provider youtube|vimeo,videoId,title*}],
-           comparisons[{id,before,after,labelBefore*,labelAfter*,caption*}]   (Phase 2)
+           comparisons[{id,before,after,alt*,labelBefore*,labelAfter*,caption*}]   (alt required; shape mismatch = warning)
            charts[{id,asset,title*,x{label*,unit},series[{key,name*,unit,visible}]}] (Phase 2)
            related[ids], links[{id,label*,url}] }]
 timeline[{id,status,period*,title*,org*,body*,projectId}]
@@ -160,7 +160,14 @@ skills, sections, strings, settings, media, history).
 - [x] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
 - [x] Admin: history + non-destructive restore
 - [x] Phase 1 tests (unit, mock API, visual, Lighthouse, real portfolio-test E2E) + report to owner — **APPROVED 2026-12-10** (full suite 140/0)
-### Phase 2 — before/after slider, smart CSV charts, templates, image quality options, ASCII→binary STL, unused-file cleanup
+### Phase 2 (started 2026-12-10)
+- [x] Before/after slider (site `js/site/compare.js`, LTR island, range input for keyboard) + admin editor with
+      size/shape check and Crop & align (`admin/js/ui/align.js`, `views/project-compare.js`)
+- [ ] Smart CSV charts
+- [ ] Templates
+- [ ] Image quality options
+- [ ] Improved 3D loading (ASCII→binary STL already done in Phase 1)
+- [ ] Unused-file clean-up (basic tool done in Phase 1; extend)
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
 
 ## Session log

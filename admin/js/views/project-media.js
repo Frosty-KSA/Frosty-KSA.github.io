@@ -6,6 +6,7 @@ import { loc, select, section, field } from '../ui/fields.js';
 import { listEditor } from '../ui/list-editor.js';
 import { assetField } from '../ui/asset-picker.js';
 import { pickAndUpload } from '../upload.js';
+import { comparePanel } from './project-compare.js';
 
 const KIND_LABEL = { photo: 'Photo', cfd: 'CFD result', screenshot: 'Screenshot / drawing' };
 
@@ -91,6 +92,7 @@ export function mediaPanels(p) {
       assetField(p.hero, 'asset', 'Cover image (card + top of project page)', 'image', { altTarget: p.hero.alt, onChange: rerender }),
       loc(p.hero, 'alt', 'Cover alt text', { help: 'Required when a cover image is set.' })])),
     section('Gallery', h('p.field__help', 'Opens in a full-screen viewer on the site. Drag to reorder.'), gallery, addMany),
+    comparePanel(p),
     section('3D models', h('p.field__help', 'Visitors see the preview image first; the 3D viewer only downloads when they press “View 3D”.'), models),
     section('Documents (PDF)', docs),
     section('Videos', videos),

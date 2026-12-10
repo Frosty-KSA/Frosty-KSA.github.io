@@ -7,6 +7,7 @@ import { filterValid, validateProject } from '../shared/validate.js';
 import { isVisible, pageUrl } from './data.js';
 import { projectCard, categoryLabel, mediaBox, initGlow, projectUrl } from './cards.js';
 import { renderGallery } from './gallery.js';
+import { renderComparison } from './compare.js';
 import { renderModel, renderDocument, renderVideo } from './project-media.js';
 import { initReveal } from './motion.js';
 
@@ -28,6 +29,7 @@ boot((doc) => {
     h('div.proj-hero.wrap.reveal', mediaBox(p.hero?.asset, p.hero?.alt, { cls: 'proj-hero__media', eager: true })),
     body(doc, p),
     block('gallery', t('project.gallery'), renderGallery(p.gallery || [])),
+    block('compare', t('project.compare'), ...(p.comparisons || []).map((c) => renderComparison(c, doc))),
     block('models', t('project.models'), ...(p.models || []).map(renderModel)),
     block('documents', t('project.documents'), ...(p.documents || []).map(renderDocument)),
     block('videos', t('project.videos'), ...(p.videos || []).map(renderVideo)),

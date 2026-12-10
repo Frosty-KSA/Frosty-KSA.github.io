@@ -81,6 +81,18 @@ export function validateProject(p, i, c, doc) {
     checkAsset(c, `${M}.asset`, m?.asset, assets);
     if (m?.preview) checkAsset(c, `${M}.preview`, m.preview, assets, { alt: m.alt, altPath: `${M}.alt` });
   });
+  (p.comparisons || []).forEach((cm, j) => {
+    const C = `${P}.comparisons[${j}]`;
+    if (!cm?.before) c.err(`${C}.before`, 'Comparison has no "before" image.');
+    if (!cm?.after) c.err(`${C}.after`, 'Comparison has no "after" image.');
+    checkAsset(c, `${C}.before`, cm?.before, assets, { alt: cm?.alt, altPath: `${C}.alt` });
+    checkAsset(c, `${C}.after`, cm?.after, assets);
+    for (const k of ['labelBefore', 'labelAfter', 'caption']) checkLoc(c, `${C}.${k}`, cm?.[k], { label: k });
+    const a = assets?.[cm?.before]; const b = assets?.[cm?.after];
+    if (a?.width && b?.width && a.height && b.height && Math.abs(a.width / a.height - b.width / b.height) > 0.01) {
+      c.warn(`${C}.after`, 'The two images have different shapes, so the slider will not line up. Use “Crop & align” in the admin.');
+    }
+  });
   (p.documents || []).forEach((d, j) => { if (!d?.asset) c.err(`${P}.documents[${j}].asset`, 'Document has no PDF file.'); checkAsset(c, `${P}.documents[${j}].asset`, d?.asset, assets); });
   (p.videos || []).forEach((v, j) => {
     const V = `${P}.videos[${j}]`;
