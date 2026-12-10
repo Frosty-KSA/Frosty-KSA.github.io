@@ -5,11 +5,13 @@ import { OrbitControls } from '../../lib/three-0.170.0/OrbitControls.js';
 
 /**
  * Mount a viewer into `host` (an element with dir="ltr"). Returns { setWireframe, reset, dispose }.
- * onProgress(0–100) is called while downloading.
+ * onProgress(0–100) is called while downloading, onStage('parse') once the file is in. `signal` cancels.
  */
-export async function mountStlViewer(host, url, { onProgress = () => {}, accent = '#FF2D78' } = {}) {
-  const buffer = await download(url, onProgress);
-  const { positions, normals } = await parseInWorker(buffer);
+export async function mountStlViewer(host, url, { onProgress = () => {}, onStage = () => {}, signal, size = 0, accent = '#FF2D78' } = {}) {
+  const buffer = await download(url, onProgress, signal, size);
+  onStage('parse');
+  const { positions, normals } = await parseInWorker(buffer, signal);
+  if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
 
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -77,11 +79,12 @@ export async function mountStlViewer(host, url, { onProgress = () => {}, accent 
   };
 }
 
-async function download(url, onProgress) {
-  const res = await fetch(url);
+async function download(url, onProgress, signal, size) {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const total = Number(res.headers.get('content-length')) || 0;
-  if (!res.body || !total) { onProgress(100); return res.arrayBuffer(); }
+  // content-length is the compressed size when the server gzips; the size from content.json is the real one
+  const total = (res.headers.get('content-encoding') ? 0 : Number(res.headers.get('content-length'))) || size || 0;
+  if (!res.body || !total) { const b = await res.arrayBuffer(); onProgress(100); return b; }
   const reader = res.body.getReader();
   const out = new Uint8Array(total); let got = 0;
   for (;;) {
@@ -91,8 +94,9 @@ async function download(url, onProgress) {
       const bigger = new Uint8Array(Math.max(out.length * 2, got + value.length)); bigger.set(out.subarray(0, got)); return finish(bigger, got, value, reader, onProgress);
     }
     out.set(value, got); got += value.length;
-    onProgress(Math.round((got / total) * 100));
+    onProgress(Math.min(99, Math.round((got / total) * 100)));
   }
+  onProgress(100);
   return out.buffer.slice(0, got);
 }
 
@@ -103,9 +107,10 @@ async function finish(buf, got, value, reader, onProgress) {
   return new Blob(chunks).arrayBuffer();
 }
 
-function parseInWorker(buffer) {
+function parseInWorker(buffer, signal) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./stl.worker.js', import.meta.url), { type: 'module' });
+    signal?.addEventListener('abort', () => { worker.terminate(); reject(new DOMException('Cancelled', 'AbortError')); }, { once: true });
     worker.onmessage = (e) => { worker.terminate(); e.data.ok ? resolve(e.data) : reject(new Error(e.data.error)); };
     worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || 'Worker failed')); };
     worker.postMessage({ buffer }, [buffer]);

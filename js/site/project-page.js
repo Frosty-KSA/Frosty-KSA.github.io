@@ -32,7 +32,7 @@ boot((doc) => {
     block('gallery', t('project.gallery'), renderGallery(p.gallery || [])),
     block('compare', t('project.compare'), ...(p.comparisons || []).map((c) => renderComparison(c, doc))),
     block('charts', t('project.charts'), ...(p.charts || []).map(renderChartBlock)),
-    block('models', t('project.models'), ...(p.models || []).map(renderModel)),
+    block('models', t('project.models'), ...(p.models || []).map((m) => renderModel(m, doc))),
     block('documents', t('project.documents'), ...(p.documents || []).map(renderDocument)),
     block('videos', t('project.videos'), ...(p.videos || []).map(renderVideo)),
     related(doc, p, projects),

@@ -5,7 +5,10 @@ import { state, touch } from '../state.js';
 import { loc, select, section, field } from '../ui/fields.js';
 import { listEditor } from '../ui/list-editor.js';
 import { assetField } from '../ui/asset-picker.js';
-import { pickAndUpload } from '../upload.js';
+import { pickAndUpload, uploadFile, fmtBytes } from '../upload.js';
+import { stlInfo, renderPreview, HEAVY_TRIANGLES } from '../ui/stl-preview.js';
+import { promptDialog } from '../ui/dialog.js';
+import { toast } from '../ui/toast.js';
 import { comparePanel } from './project-compare.js';
 import { chartsPanel } from './project-charts.js';
 
@@ -54,7 +57,7 @@ export function mediaPanels(p) {
       return path ? { id: newId('m'), asset: path, preview: '', alt: { en: '' }, title: { en: '' } } : null;
     },
     render: (m, i, rerender) => h('div.media-row',
-      assetField(m, 'asset', 'STL file', 'model'),
+      h('div.media-row__fields', assetField(m, 'asset', 'STL file', 'model', { onChange: rerender }), modelTools(m, rerender)),
       h('div.media-row__fields',
         loc(m, 'title', 'Title', { placeholder: 'e.g. Final car — rev 4' }),
         assetField(m, 'preview', 'Preview image (shown before the 3D view loads)', 'image', { altTarget: m.alt, onChange: rerender }),
@@ -99,6 +102,44 @@ export function mediaPanels(p) {
     section('Documents (PDF)', docs),
     section('Videos', videos),
   ];
+}
+
+/** Size / triangle check and "make preview image" for one 3D model. */
+function modelTools(m, rerender) {
+  const box = h('div.cmp-check', { role: 'status' });
+  if (!m.asset) return box;
+  box.append(h('p.field__help', 'Checking the model…'));
+  stlInfo(m.asset).then(({ bytes, triangles }) => {
+    const heavy = triangles > HEAVY_TRIANGLES || bytes > 25 * 1048576;
+    const label = m.preview ? 'Re-make preview image from the model' : 'Make preview image from the model';
+    const make = h('button.btn.btn--sm', { type: 'button' }, icon('image'), label);
+    make.onclick = async () => {
+      make.disabled = true; make.textContent = 'Rendering…';
+      try {
+        let alt = m.alt?.en?.trim();
+        if (!alt) {
+          alt = await promptDialog('Describe the preview', { label: 'Alt text (required)', required: true, multiline: true, confirmLabel: 'Make preview',
+            help: 'E.g. "3D model of the Team Gamma car, front three-quarter view".' });
+          if (!alt) return;
+        }
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF2D78';
+        const blob = await renderPreview(m.asset, { accent });
+        const name = `${m.asset.split('/').pop().replace(/-[0-9a-f]{8}\.stl$/i, '').replace(/\.stl$/i, '')}-preview.png`;
+        const path = await uploadFile(new File([blob], name, { type: 'image/png' }), 'image', { alt, askAlt: false, quality: 'original' });
+        if (!path) return;
+        m.preview = path; m.alt = m.alt || { en: '' }; m.alt.en = alt; touch(); rerender();
+        toast('Preview image made from the model.', { kind: 'success' });
+      } catch (e) {
+        toast(`Could not render the model: ${e.message}`, { kind: 'error', timeout: 9000 });
+      } finally { make.disabled = false; make.replaceChildren(icon('image'), label); }
+    };
+    box.replaceChildren(
+      h(heavy ? 'div.cmp-check__warn' : 'p.cmp-check__ok', icon(heavy ? 'alert' : 'check'),
+        ` ${fmtBytes(bytes)}${triangles != null ? ` · ${triangles.toLocaleString('en')} triangles` : ''}`,
+        heavy ? ' — heavy for phones. Reduce the mesh (e.g. Fusion 360: Mesh → Reduce) to under ~300,000 triangles if you can.' : ''),
+      make);
+  }).catch((e) => box.replaceChildren(h('p.field__error', e.message)));
+  return box;
 }
 
 /** A box that can redraw its own contents (e.g. after an upload fills in alt text). */

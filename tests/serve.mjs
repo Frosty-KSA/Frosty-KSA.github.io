@@ -35,6 +35,7 @@ createServer(async (req, res) => {
     if (/text|json|javascript|svg|xml/.test(type) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
       body = gzipSync(body); headers['Content-Encoding'] = 'gzip'; headers.Vary = 'Accept-Encoding';
     }
+    headers['Content-Length'] = body.length;
     res.writeHead(200, headers);
     res.end(body);
   } catch {

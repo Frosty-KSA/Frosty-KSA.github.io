@@ -136,3 +136,4 @@
 .cmp__stage:has(.cmp__range:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cmp figcaption { color: var(--muted); font-size: 14px; }
 
+.viewer__size { font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 500; opacity: .75; margin-inline-start: 4px; }

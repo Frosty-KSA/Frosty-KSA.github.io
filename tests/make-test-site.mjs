@@ -1,6 +1,6 @@
 // Builds a throwaway copy of the site in tests/.tmp/site with test media (git-ignored, never published).
 // Usage: node tests/make-test-site.mjs   then   node tests/serve.mjs 8090 tests/.tmp/site
-import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { makePng, makeWingStlAscii, makePdf } from './fixtures.mjs';
@@ -41,6 +41,7 @@ doc.assets = {
   'assets/img/test-before.png': { ...meta('Test before', 'image'), width: 1200, height: 675 },
   'assets/img/test-after.png': { ...meta('Test after', 'image'), width: 1200, height: 675 },
 };
+for (const [k, v] of Object.entries(doc.assets)) { try { v.bytes = statSync(join(OUT, k)).size; } catch { /* not written */ } }
 const p = doc.projects.find((x) => x.slug === 'team-gamma');
 p.hero = { asset: 'assets/img/test-hero.png', alt: { en: 'Test hero image' } };
 p.gallery = [

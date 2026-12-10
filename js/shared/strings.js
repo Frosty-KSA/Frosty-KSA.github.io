@@ -58,6 +58,8 @@ export const STRING_GROUPS = [
     ['project.view3d', 'View 3D', 'Button that loads the 3D model'],
     ['project.loading3d', 'Loading 3D model… {p}%', 'Shown while a 3D model loads ({p} = percent)'],
     ['project.error3d', 'The 3D model could not be loaded.', '3D loading error'],
+    ['project.preparing3d', 'Preparing the 3D model…', 'Shown after the download while the model is processed'],
+    ['project.cancel3d', 'Cancel', 'Button that stops a 3D model download'],
     ['project.wireframe', 'Wireframe', '3D viewer button'],
     ['project.resetView', 'Reset view', '3D viewer button'],
     ['project.hint3d', 'Drag to rotate · pinch or scroll to zoom', '3D viewer hint'],
