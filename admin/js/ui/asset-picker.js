@@ -47,7 +47,7 @@ export function chooseExisting(kind) {
  * @param {{ help?: string, altTarget?: object, onChange?: Function }} [opts]
  *        altTarget: localized object (e.g. hero.alt) to prefill with the uploaded image's alt text when empty.
  */
-export function assetField(obj, key, label, kind, { help = '', altTarget = null, onChange } = {}) {
+export function assetField(obj, key, label, kind, { help = '', altTarget = null, onChange, imageHint = 'photo' } = {}) {
   const box = h('div.asset-field');
   const set = (path) => {
     obj[key] = path || '';
@@ -63,7 +63,7 @@ export function assetField(obj, key, label, kind, { help = '', altTarget = null,
         h('span.asset-field__name', path ? path.split('/').pop() : 'No file chosen'),
         path && h('span.asset-field__meta', missing ? 'File not found in the repository' : `${fmtBytes(assetSize(path))}${state.pending.has(path) ? ' · will upload on Publish' : ''}`),
         h('div.asset-field__btns',
-          h('button.btn.btn--sm', { type: 'button', onclick: async () => { const [p] = await pickAndUpload(kind); if (p) set(p); } }, icon('upload'), path ? 'Replace' : 'Upload'),
+          h('button.btn.btn--sm', { type: 'button', onclick: async () => { const [p] = await pickAndUpload(kind, { imageHint }); if (p) set(p); } }, icon('upload'), path ? 'Replace' : 'Upload'),
           h('button.btn.btn--sm.btn--ghost', { type: 'button', onclick: async () => { const p = await chooseExisting(kind === 'cv' ? 'pdf' : kind); if (p) set(p); } }, 'Choose existing'),
           path && h('button.btn.btn--sm.btn--ghost', { type: 'button', onclick: () => set('') }, 'Remove'))));
     if (missing) box.classList.add('is-missing'); else box.classList.remove('is-missing');

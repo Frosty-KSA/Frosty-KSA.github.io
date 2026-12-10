@@ -171,7 +171,9 @@ skills, sections, strings, settings, media, history).
       `js/site/charts.js` (lazy CSV fetch), styles `css/chart.css`, admin `views/project-charts.js`
 - [x] Templates (`js/shared/templates.js`): picked in the New project dialog; headings + [PLACEHOLDER] prompts only,
       results prompt for regional AND national; suggested-media hint in the editor
-- [ ] Image quality options
+- [x] Image quality options: Add-image dialog = alt + Optimised JPEG / Optimised WebP / Keep original (JPEG/WebP only;
+      PNG/GIF stay lossless). Re-encode in the worker (OffscreenCanvas), width capped at 2560 px, kept only if smaller.
+      Default: photos optimised; `imageHint: 'cfd'|'screenshot'` (comparisons) and the align tool keep original
 - [ ] Improved 3D loading (ASCII→binary STL already done in Phase 1)
 - [ ] Unused-file clean-up (basic tool done in Phase 1; extend)
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README

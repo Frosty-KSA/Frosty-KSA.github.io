@@ -32,7 +32,7 @@ async function align(c, rerender) {
   try { blob = await alignDialog(c.before, c.after); } catch (e) { await openDialog({ title: 'Could not open the images', content: e.message }); return; }
   if (!blob) return;
   const name = `${c.after.split('/').pop().replace(/-[0-9a-f]{8}\.\w+$/, '').replace(/\.\w+$/, '')}-aligned.${c.after.split('.').pop()}`;
-  const path = await uploadFile(new File([blob], name, { type: blob.type }), 'image', { alt: state.doc.assets?.[c.after]?.alt?.en || c.alt?.en || 'Aligned comparison image', askAlt: false });
+  const path = await uploadFile(new File([blob], name, { type: blob.type }), 'image', { alt: state.doc.assets?.[c.after]?.alt?.en || c.alt?.en || 'Aligned comparison image', askAlt: false, quality: 'original' });
   if (!path) return;
   c.after = path; touch(); rerender();
   toast('Aligned copy saved and used as the “after” image. The original stays in Media (delete it there if unused).', { kind: 'success', timeout: 8000 });
@@ -45,8 +45,8 @@ export function comparePanel(p) {
     create: emptyComparison,
     render: (c, i, rerender) => h('div.media-row',
       h('div.media-row__fields',
-        assetField(c, 'before', 'Before (left) image', 'image', { onChange: rerender }),
-        assetField(c, 'after', 'After (right) image', 'image', { onChange: rerender }),
+        assetField(c, 'before', 'Before (left) image', 'image', { onChange: rerender, imageHint: 'cfd' }),
+        assetField(c, 'after', 'After (right) image', 'image', { onChange: rerender, imageHint: 'cfd' }),
         checkBox(c, rerender)),
       h('div.media-row__fields',
         loc(c, 'alt', 'Alt text (required)', { multiline: true, rows: 2, help: 'Describe what is compared, e.g. “Pressure on the rear wing: baseline vs revision 4”.' }),
