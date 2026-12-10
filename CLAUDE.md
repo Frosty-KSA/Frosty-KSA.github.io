@@ -77,7 +77,7 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 
 ## File map
 ```
-index.html projects.html project.html(?id=p_…) print.html 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
+index.html projects.html project.html(?id=p_…) print.html 404.html README.md sitemap.xml p/<id>/ (generated) robots.txt _config.yml favicon.svg .gitignore .gitattributes
 css/        base.css cards.css home.css project.css chart.css print.css
 js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js share.js
 js/site/    theme-init.js boot.js analytics.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
@@ -199,7 +199,9 @@ skills, sections, strings, settings, media, history).
 - [x] Repo size details: dashboard "Storage" card (`admin/js/ui/storage.js`, pure `storageSummary` unit-tested): uploaded
       files now / after next publish (+upload / −delete), by type, largest 5, files > 25 MB, warning near 1 GB, and
       GitHub's whole-repo size (includes history; explained that it never goes down).
-- [ ] README
+- [x] README (owner guide: token with expiry, login, editing, publishing, restore, GoatCounter, sharing/PDF, revoking a
+      leaked token, github.com backup plan, repository size, custom domain, developer notes). `tests/unit/readme.test.mjs`
+      keeps the anchors the admin links to (`#creating-a-github-token`, `#repository-size`) in sync.
 
 ## Session log
 - 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),
