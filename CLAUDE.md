@@ -127,6 +127,8 @@ skills, sections, strings, settings, media, history).
   allows 127.0.0.1), log in with token `good-token`, Repository settings → owner `test-owner`, repo `test-repo`, API `http://127.0.0.1:8787`.
 - `loc()` fields mutate `obj[key].en` in place (other code keeps references to the localized objects).
 - Real GitHub test (only Frosty-KSA/portfolio-test, token `PORTFOLIO_TEST_TOKEN` in .env): `node tests/real/portfolio-test.mjs --run`.
+  To check LIVE pages there, first copy the committed code: `node tests/real/sync-code.mjs --run` (skips data/, assets/, tests/,
+  README; refuses the real repo). The live test site is a project site: https://frosty-ksa.github.io/portfolio-test/
   Without `--run` it does nothing, because `node --test tests/` picks the file up.
 - `tests/serve.mjs` gzips text like GitHub Pages does (Lighthouse is meaningless without it).
 - Each public page has `<link rel="modulepreload">` for its whole static import graph — update them when imports change.
@@ -163,7 +165,7 @@ skills, sections, strings, settings, media, history).
 - [x] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
 - [x] Admin: history + non-destructive restore
 - [x] Phase 1 tests (unit, mock API, visual, Lighthouse, real portfolio-test E2E) + report to owner — **APPROVED 2026-12-10** (full suite 140/0)
-### Phase 2 (started 2026-12-10)
+### Phase 2 — **APPROVED 2026-12-10** (full suite 257/0 + real portfolio-test E2E of chart/comparison/optimised photo 20/0)
 - [x] Before/after slider (site `js/site/compare.js`, LTR island, range input for keyboard) + admin editor with
       size/shape check and Crop & align (`admin/js/ui/align.js`, `views/project-compare.js`)
 - [x] Smart CSV charts: parser `js/shared/csv.js` (delimiter, decimal comma, units in header/units row/cells, comments,
@@ -190,4 +192,4 @@ skills, sections, strings, settings, media, history).
 - 2026-12-10: Fixed deploy-status getting stuck on mislabelled Pages builds (found by the real E2E). Full suite 140 pass / 0 fail. Phase 1 approved; Phase 2 started.
 - 2026-12-10: Phase 2 built (slider, CSV charts, templates, image quality, 3D loading, clean-up) + PDF embeds now mount lazily.
   Full suite 257 pass / 0 fail incl. real portfolio-test; Lighthouse real pages mobile 94–96 / desktop 99–100, a11y 100.
-  Waiting for owner approval of Phase 2.
+  Real E2E on portfolio-test (admin in browser → publish → live pages) 20/0. Phase 2 approved; Phase 3 started.
