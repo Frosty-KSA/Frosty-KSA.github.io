@@ -2,7 +2,7 @@
 import { h, icon } from '../shared/dom.js';
 import { t, loc, isPlaceholder } from '../shared/i18n.js';
 import { renderMarkdown } from '../shared/markdown.js';
-import { assetUrl, isVisible, pageUrl } from './data.js';
+import { assetUrl, isVisible, pageUrl, PREVIEW } from './data.js';
 import { splitLetters, tracePath } from './motion.js';
 import { projectUrl } from './cards.js';
 
@@ -71,6 +71,7 @@ export function marqueeSection(doc) {
 }
 
 export function aboutSection(doc, sec) {
+  if (!loc(doc.settings.bio).trim()) return null;
   return shell(sec, 'about', h('div.about__body.reveal', md(doc.settings.bio)));
 }
 
@@ -132,11 +133,12 @@ export function contactSection(doc, sec) {
     (s.links || []).filter((l) => l.url).map((l) => h('a.clink', { href: l.url, target: '_blank', rel: 'me noopener' },
       h('span.mono', loc(l.label)), l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))),
     cv ? h('a.clink', { href: assetUrl(cv), download: '' }, h('span.mono', loc(s.cv.label) || t('contact.cv')), t('contact.cvDownload'))
-      : h('div.clink', h('span.mono', loc(s.cv?.label) || t('contact.cv')), h('span.muted', t('contact.cvMissing')))),
+      : PREVIEW && h('div.clink', h('span.mono', loc(s.cv?.label) || t('contact.cv')), h('span.muted', t('contact.cvMissing')))),
   h('div.home-end'));
 }
 
 export function customSection(doc, sec) {
+  if (!loc(sec.body).trim() && !loc(sec.intro).trim()) return null;
   return shell(sec, 'custom', h('div.custom__body.reveal', md(sec.body)));
 }
 

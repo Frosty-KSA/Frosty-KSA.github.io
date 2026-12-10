@@ -25,9 +25,10 @@ boot((doc) => {
   const desc = document.querySelector('meta[name="description"]');
   if (desc && loc(p.cardText)) desc.content = loc(p.cardText);
 
-  main.replaceChildren(
+  // replaceChildren() would print an empty block (null/false) as text, so empty blocks are filtered out
+  main.replaceChildren(...[
     header(doc, p),
-    h('div.proj-hero.wrap.reveal', mediaBox(p.hero?.asset, p.hero?.alt, { cls: 'proj-hero__media', eager: true })),
+    p.hero?.asset || PREVIEW ? h('div.proj-hero.wrap.reveal', mediaBox(p.hero?.asset, p.hero?.alt, { cls: 'proj-hero__media', eager: true, seed: p.id, label: categoryLabel(doc, p.primaryCategory) })) : null,
     body(doc, p),
     block('gallery', t('project.gallery'), renderGallery(p.gallery || [])),
     block('compare', t('project.compare'), ...(p.comparisons || []).map((c) => renderComparison(c, doc))),
@@ -37,7 +38,7 @@ boot((doc) => {
     block('videos', t('project.videos'), ...(p.videos || []).map(renderVideo)),
     related(doc, p, projects),
     pager(p, projects),
-  );
+  ].filter(Boolean));
   initReveal(main);
   initGlow(main);
 });

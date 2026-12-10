@@ -3,6 +3,7 @@
 // Preview mode (?preview=1, opened from /admin): reads the admin's unpublished working copy and pending files
 // straight from the same-origin IndexedDB, so the owner sees changes before publishing.
 import { migrate } from '../shared/migrate.js';
+import { forPublic } from '../shared/public-content.js';
 
 export const PREVIEW = new URLSearchParams(location.search).has('preview');
 const ASSET_URLS = new Map(); // assetPath → blob: URL (preview only)
@@ -19,7 +20,9 @@ export async function loadContent() {
   } catch { /* offline or missing: fall back to normal caching */ }
   const res = await fetch(`./data/content.json${v ? `?v=${encodeURIComponent(v)}` : ''}`, { cache: v ? 'default' : 'no-cache' });
   if (!res.ok) throw new Error(`content.json: HTTP ${res.status}`);
-  return migrate(await res.json()).doc;
+  const doc = migrate(await res.json()).doc;
+  // visitors never see unfilled [PLACEHOLDER: …] text (preview keeps it, so the owner can see what is missing)
+  return PREVIEW ? doc : forPublic(doc);
 }
 
 /** URL for an asset path from content.json. Preview mode serves not-yet-published uploads from memory. */
