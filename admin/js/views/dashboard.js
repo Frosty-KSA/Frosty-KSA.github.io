@@ -42,6 +42,7 @@ export function render({ go }) {
   return h('div.view',
     h('div.view__head', h('h1', 'Dashboard'), h('div.btn-row',
       h('button.btn', { type: 'button', onclick: () => go('projects') }, icon('plus'), 'Projects'),
+      h('a.btn.btn--ghost', { href: '../print.html?preview=1', target: '_blank', rel: 'noopener', title: 'Printable portfolio, including unpublished edits' }, icon('file'), 'Portfolio PDF'),
       h('a.btn.btn--ghost', { href: siteUrl(''), target: '_blank', rel: 'noopener' }, icon('external'), 'Live site'))),
     h('div.stats',
       stat(count('published'), 'Published projects', 'projects'),

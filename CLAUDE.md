@@ -77,8 +77,8 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 
 ## File map
 ```
-index.html projects.html project.html(?id=p_…) 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
-css/        base.css cards.css home.css project.css
+index.html projects.html project.html(?id=p_…) print.html 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
+css/        base.css cards.css home.css project.css chart.css print.css
 js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js
 js/site/    theme-init.js boot.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
             project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
@@ -181,7 +181,14 @@ skills, sections, strings, settings, media, history).
       preview PNG from the STL (`admin/js/ui/stl-preview.js`)
 - [x] Unused-file clean-up: `admin/js/ui/cleanup.js` — after Remove/Replace/list-item delete/align, a toast offers to
       delete a file that just became unused (confirm dialog, never automatic); dashboard shows unused count + Review
-### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
+### Phase 3 (started 2026-12-10)
+- [x] print.html PDF export (`js/site/print-page.js` toolbar + `print-doc.js` builder, `css/print.css`): pick projects and
+      sections (?ids=, ?sections=, ?auto=1), static chart/comparison/3D-link versions, A4 page breaks, real text.
+      Links in the PDF use Settings → Site address. Buttons: project page, projects page, admin dashboard (preview).
+- [ ] Share stubs + OG + sitemap + copy link
+- [ ] GoatCounter
+- [ ] Repo size details
+- [ ] README
 
 ## Session log
 - 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),

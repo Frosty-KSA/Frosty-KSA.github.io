@@ -9,7 +9,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, 'tests', '.tmp', 'site');
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const item of ['index.html', 'projects.html', 'project.html', '404.html', 'favicon.svg', 'robots.txt', 'css', 'js', 'lib', 'fonts', 'data', 'admin']) {
+for (const item of ['index.html', 'projects.html', 'project.html', 'print.html', '404.html', 'favicon.svg', 'robots.txt', 'css', 'js', 'lib', 'fonts', 'data', 'admin']) {
   try { cpSync(join(ROOT, item), join(OUT, item), { recursive: true }); } catch { /* optional */ }
 }
 const A = (p, buf) => { mkdirSync(join(OUT, p, '..'), { recursive: true }); writeFileSync(join(OUT, p), buf); };

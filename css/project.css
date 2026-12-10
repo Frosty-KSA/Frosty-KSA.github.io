@@ -138,3 +138,5 @@
 
 .viewer__size { font-family: var(--font-mono), monospace; font-size: 12px; font-weight: 500; margin-inline-start: 4px; padding-inline-start: 8px; border-inline-start: 1px solid currentColor; }
 .doc__frame--wait { display: grid; place-items: center; background: var(--panel); border: 1px solid var(--line); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.projects-pdf { margin-top: 40px; }

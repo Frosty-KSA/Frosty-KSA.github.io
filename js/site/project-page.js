@@ -84,7 +84,8 @@ function body(doc, p) {
       tools.length ? h('section', h('h2.mono', t('project.tools')), h('ul.chips', { role: 'list' }, tools.map((x) => h('li', x)))) : null,
       links.length ? h('section', h('h2.mono', t('project.links')), h('ul.plain', { role: 'list' }, links.map((l) => h('li',
         h('a', { href: l.url, target: '_blank', rel: 'noopener' }, loc(l.label) || l.url, ' ', icon('external')))))) : null,
-      share));
+      h('div.share-row', share,
+        h('a.pill.pill--ghost.share', { href: pageUrl(`./print.html?ids=${p.id}&sections=projects`) }, icon('file'), t('print.button')))));
 }
 
 function block(key, title, ...children) {

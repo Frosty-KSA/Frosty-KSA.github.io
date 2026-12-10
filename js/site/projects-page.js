@@ -1,9 +1,9 @@
 // Projects list with category filters (?cat=<id> keeps the filter in the URL so it can be shared).
 import { boot, setTitle } from './boot.js';
-import { h } from '../shared/dom.js';
+import { h, icon } from '../shared/dom.js';
 import { t, loc } from '../shared/i18n.js';
 import { filterValid, validateProject } from '../shared/validate.js';
-import { isVisible } from './data.js';
+import { isVisible, pageUrl } from './data.js';
 import { projectCard, initGlow } from './cards.js';
 import { stackTitle } from './sections.js';
 import { initReveal } from './motion.js';
@@ -39,7 +39,8 @@ boot((doc) => {
       stackTitle(doc.strings['projects.heading'] || { en: t('projects.heading') }, 'projects-h', 'stack--md', 'h1'),
       t('projects.intro') && h('p.sec__intro', t('projects.intro'))),
     h('div.filters', { role: 'group', 'aria-label': t('projects.filterLabel') }, buttons),
-    grid, empty));
+    grid, empty,
+    h('p.projects-pdf', h('a.pill.pill--ghost', { href: pageUrl('./print.html') }, icon('file'), t('print.button')))));
   apply(new URLSearchParams(location.search).get('cat') || '', false);
   initGlow(grid);
   initReveal(main);
