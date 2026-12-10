@@ -39,7 +39,9 @@ export async function restoreVersion({ api, branch, baseSha, targetSha, message 
   for (const [path, sha] of then) if (now.get(path) !== sha) entries.push({ path, mode: '100644', type: 'blob', sha });
   for (const path of now.keys()) if (!then.has(path)) entries.push({ path, mode: '100644', type: 'blob', sha: null });
   // new publishId so visitors' browsers fetch the restored content immediately
-  const version = JSON.stringify({ publishId: `restore-${Date.now().toString(36)}`, publishedAt: new Date().toISOString() }, null, 2) + '\n';
+  const publishId = `restore-${Date.now().toString(36)}`;
+  const publishedAt = new Date().toISOString();
+  const version = JSON.stringify({ publishId, publishedAt }, null, 2) + '\n';
   const vblob = await api.createBlob(bytesToBase64(textToBytes(version)), 'base64');
   entries.push({ path: VERSION_PATH, mode: '100644', type: 'blob', sha: vblob.sha });
 
@@ -51,5 +53,5 @@ export async function restoreVersion({ api, branch, baseSha, targetSha, message 
     if (e instanceof GitHubError && e.kind === 'conflict') throw new ConflictError('?', baseSha);
     throw e;
   }
-  return { commitSha: commit.sha, changed: entries.length - 1 };
+  return { commitSha: commit.sha, changed: entries.length - 1, publishId, publishedAt };
 }

@@ -77,3 +77,43 @@ test('deploy status: building → built, errored, and missing Pages permission',
   gh.opts.pagesForbidden = true;
   assert.equal(await watchDeploy(api, r2.commitSha, { sleep: async () => {} }), 'unavailable');
 });
+
+test('deploy status copes with GitHub labelling the build with the previous commit (seen on the real test repo)', async () => {
+  const api = await repo();
+  gh.opts.mislabelBuilds = true;
+  const r = await edit(api, (d) => { d.settings.tagline = { en: 'mislabelled' }; });
+  // old behaviour (no publish time): the build is never recognised → times out
+  assert.equal(await watchDeploy(api, r.commitSha, { sleep: async () => {}, timeout: -1 }), 'timeout');
+  // with the publish time, the build GitHub started after publishing counts as ours
+  const states = [];
+  assert.equal(await watchDeploy(api, r.commitSha, { since: r.doc.updatedAt, sleep: async () => {}, onUpdate: (u) => states.push(u.state) }), 'built');
+  assert.equal(states.at(-1), 'built');
+  // a build created BEFORE the publish is not mistaken for ours
+  assert.equal(await watchDeploy(api, r.commitSha, { since: Date.now() + 60_000, sleep: async () => {}, timeout: -1 }), 'timeout');
+});
+
+test('deploy status: a mislabelled "built" waits for the live site when it can be checked', async () => {
+  const api = await repo();
+  gh.opts.mislabelBuilds = true;
+  const r = await edit(api, (d) => { d.settings.tagline = { en: 'live check' }; });
+  let liveCalls = 0;
+  const checkLive = async () => ++liveCalls >= 4; // live site serves the new version on the 4th look
+  const states = [];
+  assert.equal(await watchDeploy(api, r.commitSha, { since: r.doc.updatedAt, checkLive, sleep: async () => {}, onUpdate: (u) => states.push(u.state) }), 'built');
+  assert.equal(liveCalls, 4);
+  assert.ok(states.includes('building') && states.at(-1) === 'built', states.join(','));
+  // live check alone is enough even without Pages permission
+  gh.opts.pagesForbidden = true;
+  let n = 0;
+  assert.equal(await watchDeploy(api, r.commitSha, { checkLive: async () => ++n >= 2, sleep: async () => {} }), 'built');
+});
+
+test('restore returns its publishId for the live check', async () => {
+  const api = await repo();
+  const v1 = await edit(api, (d) => { d.settings.tagline = { en: 'v1' }; });
+  await edit(api, (d) => { d.settings.tagline = { en: 'v2' }; });
+  const s = await loadRepoState(api, 'main');
+  const rr = await restoreVersion({ api, branch: 'main', baseSha: s.headSha, targetSha: v1.commitSha });
+  assert.equal(JSON.parse(gh.fileAt('data/version.json')).publishId, rr.publishId);
+  assert.match(rr.publishedAt, /^\d{4}-/);
+});

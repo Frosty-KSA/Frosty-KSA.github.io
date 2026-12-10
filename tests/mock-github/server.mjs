@@ -74,7 +74,8 @@ export async function createMockGitHub({ port = 0, owner = 'test-owner', repo = 
       if (!next) return err(res, 422, 'Object does not exist');
       if (!json.force && !next.parents.includes(cur)) return err(res, 422, 'Update is not a fast forward');
       refs.set(b, json.sha);
-      builds.push({ commit: json.sha, polls: 0, status: 'building' });
+      // opts.mislabelBuilds reproduces real GitHub: the build record can carry the PREVIOUS commit's sha.
+      builds.push({ commit: opts.mislabelBuilds ? cur : json.sha, polls: 0, status: 'building', created_at: new Date().toISOString() });
       return send(res, 200, { ref: `refs/heads/${b}`, object: { sha: json.sha } });
     }
     if ((m = p.match(/^\/git\/commits\/([0-9a-f]{40})$/)) && req.method === 'GET') {
@@ -139,7 +140,7 @@ export async function createMockGitHub({ port = 0, owner = 'test-owner', repo = 
       if (!b) return send(res, 200, { status: 'built', commit: refs.get(branch) });
       b.polls++;
       if (b.polls > opts.buildPollsUntilDone) b.status = opts.buildFails ? 'errored' : 'built';
-      return send(res, 200, { status: b.status, commit: b.commit, error: { message: b.status === 'errored' ? 'Page build failed.' : null } });
+      return send(res, 200, { status: b.status, commit: b.commit, created_at: b.created_at, error: { message: b.status === 'errored' ? 'Page build failed.' : null } });
     }
     return err(res, 404, `Mock: no route for ${req.method} ${p}`);
   });

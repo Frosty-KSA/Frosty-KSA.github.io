@@ -131,6 +131,9 @@ skills, sections, strings, settings, media, history).
 - `tests/serve.mjs` gzips text like GitHub Pages does (Lighthouse is meaningless without it).
 - Each public page has `<link rel="modulepreload">` for its whole static import graph — update them when imports change.
 - `renderMarkdown(md, { topLevel })`: biggest heading becomes h<topLevel> (2 on the project page, 3 inside sections).
+- Deploy status: real GitHub sometimes labels a Pages build with the PREVIOUS commit and cancels builds of commits
+  pushed seconds apart ("errored"). `watchDeploy` therefore matches by commit OR build created after the publish
+  (`since`), and prefers the live `data/version.json` publishId (`checkLive`, only when admin runs on the site itself).
 - Test site with fake media: `node tests/make-test-site.mjs && node tests/serve.mjs 8090 tests/.tmp/site` (git-ignored).
 
 ## Testing rules
@@ -156,7 +159,7 @@ skills, sections, strings, settings, media, history).
 - [x] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
 - [x] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
 - [x] Admin: history + non-destructive restore
-- [x] Phase 1 tests (unit, mock API, visual, Lighthouse, real portfolio-test E2E) + report to owner — awaiting approval
+- [x] Phase 1 tests (unit, mock API, visual, Lighthouse, real portfolio-test E2E) + report to owner — **APPROVED 2026-12-10** (full suite 140/0)
 ### Phase 2 — before/after slider, smart CSV charts, templates, image quality options, ASCII→binary STL, unused-file cleanup
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
 
@@ -166,3 +169,4 @@ skills, sections, strings, settings, media, history).
 - 2026-12-10: Admin panel built and tested against the mock API (30 unit+e2e tests and a headless-browser click-through, all pass); then real portfolio-test E2E 28/28 + browser publish, Lighthouse mobile 95–96 / desktop 99–100, a11y/BP/SEO 100.
 - 2026-12-10: Owner request: hero stats → 3 seasons / P2 best regional (Engine + Gamma) / P7 best national (Gamma 2023–24),
   50.8 g removed from the strip; stats get a caption; awards show the national result alongside.
+- 2026-12-10: Fixed deploy-status getting stuck on mislabelled Pages builds (found by the real E2E). Full suite 140 pass / 0 fail. Phase 1 approved; Phase 2 started.

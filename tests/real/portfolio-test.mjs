@@ -35,9 +35,10 @@ const fileAt = async (path, ref) => {
   return Buffer.from(b.content, 'base64');
 };
 const historyLength = async () => { let n = 0; let s = await api.getBranchHead(BRANCH); while (s && n < 200) { n++; s = (await api.getCommit(s)).parents[0]?.sha; } return n; };
-async function deployed(commitSha, label) {
+async function deployed(commitSha, label, { since, publishId } = {}) {
   const t0 = Date.now(); const seen = [];
-  const final = await watchDeploy(api, commitSha, { interval: 6000, timeout: 9 * 60 * 1000, onUpdate: (u) => { if (seen.at(-1) !== u.state) { seen.push(u.state); console.log(`   deploy: ${u.state} ${u.message || ''}`); } } });
+  const checkLive = publishId ? async () => JSON.parse((await pagesFetch('data/version.json', 1)) || '{}').publishId === publishId : null;
+  const final = await watchDeploy(api, commitSha, { since, checkLive, interval: 6000, timeout: 9 * 60 * 1000, onUpdate: (u) => { if (seen.at(-1) !== u.state) { seen.push(u.state); console.log(`   deploy: ${u.state} ${u.message || ''}`); } } });
   check(`${label}: GitHub Pages build finished`, final === 'built', `${seen.join(' → ')} in ${Math.round((Date.now() - t0) / 1000)} s`);
   return final;
 }
@@ -75,7 +76,7 @@ try {
   check('existing README.md kept', !!(await fileAt('README.md')));
   for (const f of files1) check(`${f.path} on GitHub is byte-identical`, Buffer.from(f.bytes).equals(await fileAt(f.path)));
   check('uploaded PNG contains no location text', (await fileAt('assets/img/e2e-cover.png')).indexOf('GPS') === -1);
-  await deployed(r1.commitSha, 'first publish');
+  await deployed(r1.commitSha, 'first publish', { since: r1.doc.updatedAt, publishId: r1.publishId });
   const v1 = JSON.parse((await pagesFetch('data/version.json')) || '{}');
   check('live test site serves the new version.json', v1.publishId === r1.publishId, `${v1.publishId} vs ${r1.publishId}`);
   const livePng = await pagesFetch('assets/img/e2e-cover.png');
@@ -119,7 +120,7 @@ try {
   check('deleted PDF is back, byte-identical', Buffer.from(pdf).equals(await fileAt('assets/docs/e2e.pdf')));
   check('STL added later is removed', !(await fileAt('assets/models/e2e-wing.stl')));
   check('non-content files untouched (README, other device\'s note)', !!(await fileAt('README.md')) && !!(await fileAt('notes-from-other-device.txt')));
-  await deployed(rr.commitSha, 'restore');
+  await deployed(rr.commitSha, 'restore', { since: rr.publishedAt, publishId: rr.publishId });
   const vr = JSON.parse((await pagesFetch('data/version.json')) || '{}');
   check('live test site serves the restored version', vr.publishId?.startsWith('restore-'), vr.publishId);
   const liveContent = JSON.parse((await pagesFetch('data/content.json')) || '{}');

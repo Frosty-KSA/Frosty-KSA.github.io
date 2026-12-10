@@ -5,7 +5,7 @@ import { state, isDirty, changeSummary, flushSave, notify, resetToBase } from '.
 import { publish, ConflictError, ValidationError, VerifyError } from './publish.js';
 import { loadRepoState, serializeContent } from './repo.js';
 import { describeError, TOKEN_HELP_URL } from './github-api.js';
-import { watchDeploy } from './deploy-status.js';
+import { watchDeploy, liveChecker, adminOnPublishedSite } from './deploy-status.js';
 import { describePath } from './paths.js';
 import { openDialog } from './ui/dialog.js';
 import { toast } from './ui/toast.js';
@@ -79,16 +79,8 @@ async function runPublish(message) {
     const base = await loadRepoState(state.api, state.cfg.branch, r.commitSha).catch(() => null);
     if (base) { await resetToBase(base); await flushSave(); }
     else await refreshFromGitHub();
-    state.lastPublish = { commitSha: r.commitSha, deploy: { state: 'waiting', message: 'Waiting for GitHub Pages…' } };
-    notify();
     toast('Published. GitHub Pages is now updating the live site.', { kind: 'success' });
-    watchDeploy(state.api, r.commitSha, {
-      onUpdate: (u) => {
-        state.lastPublish.deploy = u; notify();
-        if (u.state === 'built') toast('The live site is updated.', { kind: 'success' });
-        if (u.state === 'errored') toast(`GitHub Pages build failed: ${u.message}`, { kind: 'error', timeout: 0 });
-      },
-    }).catch((e) => console.warn('Deploy status', e));
+    startDeployWatch({ commitSha: r.commitSha, publishId: r.publishId, publishedAt: r.doc.updatedAt });
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   } catch (e) {
     closeProgress?.(false); await dlgPromise;
@@ -112,6 +104,23 @@ async function handleError(e, message) {
     buttons: [{ label: 'Download backup', value: 'backup', onClick: () => { downloadBackup(); return false; } }, { label: 'Close', value: null }, { label: 'Retry', value: 'retry', kind: 'primary', autofocus: true }],
   });
   if (choice === 'retry') await runPublish(message);
+}
+
+/** Show deploy progress in the top bar after a publish or restore. */
+export function startDeployWatch({ commitSha, publishId, publishedAt }) {
+  state.lastPublish = { commitSha, deploy: { state: 'waiting', message: 'Waiting for GitHub Pages…' } };
+  notify();
+  watchDeploy(state.api, commitSha, {
+    since: publishedAt,
+    checkLive: liveChecker(publishId, { sameSite: adminOnPublishedSite(state.cfg, state.doc) }),
+    onUpdate: (u) => {
+      if (state.lastPublish?.commitSha !== commitSha) return; // a newer publish took over
+      const was = state.lastPublish.deploy.state;
+      state.lastPublish.deploy = u; notify();
+      if (u.state === 'built' && was !== 'built') toast('The live site is updated.', { kind: 'success' });
+      if (u.state === 'errored') toast(`GitHub Pages build failed: ${u.message}`, { kind: 'error', timeout: 0 });
+    },
+  }).catch((e) => console.warn('Deploy status', e));
 }
 
 export async function conflictDialog() {

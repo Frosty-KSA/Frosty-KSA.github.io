@@ -1,14 +1,13 @@
 // Version history: every publish that changed the content. Restore = a new commit; nothing is ever erased.
 import { h, icon } from '../../../js/shared/dom.js';
-import { state, isDirty, notify } from '../state.js';
+import { state, isDirty } from '../state.js';
 import { listContentHistory, restoreVersion } from '../restore.js';
 import { loadRepoState } from '../repo.js';
 import { ConflictError } from '../publish.js';
 import { describeError } from '../github-api.js';
-import { watchDeploy } from '../deploy-status.js';
 import { openDialog } from '../ui/dialog.js';
 import { toast } from '../ui/toast.js';
-import { downloadBackup, conflictDialog } from '../publish-ui.js';
+import { downloadBackup, conflictDialog, startDeployWatch } from '../publish-ui.js';
 import { refreshFromGitHub } from '../app.js';
 
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '');
@@ -36,9 +35,7 @@ async function restore(c) {
     t.remove();
     await refreshFromGitHub(); // reloads content and redraws this page
     toast('Restored. GitHub Pages is updating the live site.', { kind: 'success' });
-    state.lastPublish = { commitSha: r.commitSha, deploy: { state: 'waiting', message: '' } };
-    notify();
-    watchDeploy(state.api, r.commitSha, { onUpdate: (u) => { state.lastPublish.deploy = u; notify(); } }).catch(() => {});
+    startDeployWatch(r);
     return true;
   } catch (e) {
     t.remove();
