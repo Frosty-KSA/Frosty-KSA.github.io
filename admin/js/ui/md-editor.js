@@ -13,7 +13,7 @@ export function markdownField(obj, key, label, { help = '', rows = 10 } = {}) {
   const update = () => { preview.innerHTML = renderMarkdown(ta.value) || '<p class="muted">Nothing to preview yet.</p>'; };
   let timer = 0;
   ta.addEventListener('input', () => {
-    obj[key] = { ...obj[key], en: ta.value }; touch();
+    obj[key].en = ta.value; touch();
     clearTimeout(timer); timer = setTimeout(update, 150);
   });
   update();

@@ -30,7 +30,7 @@ export function loc(obj, key, label, { help, placeholder = '', multiline = false
   const val = obj[key].en ?? '';
   const input = multiline ? h('textarea.input', { rows, placeholder }, val) : h('input.input', { type: 'text', value: val, placeholder, autocomplete: 'off' });
   if (multiline) autoGrow(input);
-  input.addEventListener('input', () => { obj[key] = { ...obj[key], en: input.value }; touch(); onInput?.(input.value); });
+  input.addEventListener('input', () => { obj[key].en = input.value; touch(); onInput?.(input.value); });
   const isPh = /\[PLACEHOLDER/i.test(val);
   const f = field(label, input, { help, wide, hint: isPh ? 'placeholder — please fill in' : '' });
   if (isPh) f.classList.add('field--placeholder');

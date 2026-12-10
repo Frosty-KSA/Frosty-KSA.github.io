@@ -75,23 +75,26 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 
 ## File map
 ```
-index.html projects.html project.html(?id=p_…) 404.html robots.txt _config.yml .gitignore
-css/        tokens.css base.css layout.css home.css cards.css project.css lightbox.css viewer.css
-js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js
-js/site/    boot.js data.js theme.js header.js motion.js lap.js glow.js home.js sections.js
-            projects-page.js project-page.js gallery.js lightbox.js stl-viewer.js
+index.html projects.html project.html(?id=p_…) 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
+css/        base.css cards.css home.css project.css
+js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js
+js/site/    theme-init.js boot.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
+            project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
 data/       content.json version.json
-assets/     img/ models/ docs/ data/ cv/
-lib/     three-0.170.0/ marked-15.0.12/ dompurify-3.2.6/ sortablejs-1.15.6/
-fonts/      archivo-5.3.1.woff2 jetbrains-mono-5.3.1.woff2
-admin/      index.html css/ js/ (see below) js/workers/
-tests/      serve.mjs mock-github/ unit/ e2e/
+assets/     img/ models/ docs/ data/ cv/      (created by uploads)
+lib/        three-0.170.0/ marked-15.0.12/ dompurify-3.2.6/ sortablejs-1.15.6/
+fonts/      archivo, inter-tight, unbounded, jetbrains-mono (5.3.1 woff2 + OFL)
+admin/      index.html css/{admin,forms}.css js/ (see below)
+tests/      serve.mjs fixtures.mjs make-test-site.mjs mock-github/{server,run}.mjs unit/ e2e/
 ```
-Admin modules (`admin/js/`): `app.js` (boot/router), `config.js` (owner/repo/branch/apiBase), `auth.js`,
-`github-api.js` (errors classified), `base64.js`, `gitsha.js`, `store.js` (IndexedDB autosave), `state.js`,
-`publish.js`, `deploy-status.js`, `history.js`, `restore.js`, `upload.js`, `ui/*` (dom, toast, dialog, fields,
-reorder, md-editor), `views/*` (login, dashboard, projects, project-edit, project-media, collections, skills,
-sections, strings, settings, media, history), `workers/image.worker.js`.
+Admin modules (`admin/js/`): `app.js` (boot, token gate, restore autosave, router), `shell.js` (sidebar / phone tabs,
+save state, Preview, Publish), `config.js` (owner/repo/branch/apiBase, overridable on login), `auth.js` (token in
+localStorage `mh-admin-token`, access check), `github-api.js`, `base64.js`, `repo.js`, `publish.js`, `publish-ui.js`,
+`restore.js` (history + restore), `deploy-status.js`, `store.js` (IndexedDB `mh-admin`), `state.js` (working copy, dirty,
+autosave, pending files), `upload.js` + `workers/upload.worker.js` + `media-tools.js` (EXIF strip, STL→binary, hash),
+`paths.js`, `ui/` (dialog, toast, fields, list-editor, md-editor, asset-picker),
+`views/` (login, dashboard, projects, project-edit, project-media, collections [timeline/awards/certificates/categories],
+skills, sections, strings, settings, media, history).
 
 ## How the admin panel works
 - Token: fine-grained PAT (this repo only; Contents R/W, Metadata R, Pages R) pasted once → `localStorage` only,
@@ -118,6 +121,9 @@ sections, strings, settings, media, history), `workers/image.worker.js`.
 - `.md`, `.sec__head`, placeholders live in `css/base.css`; `[hidden]` is forced to `display:none`.
 - Light accent is `#C90D55` (5.15:1 on paper) — `#E0115F` failed WCAG AA for small text.
 - LTR islands (3D viewer, lightbox stage, future slider/charts) use `dir="ltr"`; `isolateTechTerms()` wraps Re/Cd/units in `<bdi dir="ltr">`.
+- Admin in a browser without real GitHub: `node tests/mock-github/run.mjs 8787`, rebuild the test site (its admin CSP
+  allows 127.0.0.1), log in with token `good-token`, Repository settings → owner `test-owner`, repo `test-repo`, API `http://127.0.0.1:8787`.
+- `loc()` fields mutate `obj[key].en` in place (other code keeps references to the localized objects).
 - Test site with fake media: `node tests/make-test-site.mjs && node tests/serve.mjs 8090 tests/.tmp/site` (git-ignored).
 
 ## Testing rules
@@ -140,9 +146,9 @@ sections, strings, settings, media, history), `workers/image.worker.js`.
 - [x] Shared modules: schema, strings registry, validate, migrate, i18n, markdown + seed content.json + unit tests
 - [x] Site design system + home (hero, marquee, about, pinned lap w/ glow, timeline, awards, skills, contact)
 - [x] Projects list (filters) + project detail (gallery/lightbox, PDF, video, stats, tools, results) + STL viewer
-- [ ] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
-- [ ] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
-- [ ] Admin: history + non-destructive restore
+- [x] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
+- [x] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
+- [x] Admin: history + non-destructive restore
 - [ ] Phase 1 tests (unit, mock API, visual, Lighthouse) + report to owner
 ### Phase 2 — before/after slider, smart CSV charts, templates, image quality options, ASCII→binary STL, unused-file cleanup
 ### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
@@ -150,3 +156,4 @@ sections, strings, settings, media, history), `workers/image.worker.js`.
 ## Session log
 - 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),
   a separate editable `cardText` per project, and every piece of site text editable in admin.
+- 2026-12-10: Admin panel built and tested against the mock API (30 unit+e2e tests and a headless-browser click-through, all pass); Lighthouse + real portfolio-test E2E still to do.

@@ -40,3 +40,9 @@ p.documents = [{ id: 'd1', asset: 'assets/docs/test-doc.pdf', title: { en: 'Test
 doc.projects.push({ id: 'p_broken01', status: 'published', title: null });
 writeFileSync(join(OUT, 'data/content.json'), JSON.stringify(doc, null, 2));
 console.log('Test site written to', OUT);
+
+// Admin: let the test copy talk to the local mock GitHub API (tests/mock-github/run.mjs). The real admin cannot.
+const adminHtml = join(OUT, 'admin', 'index.html');
+try {
+  writeFileSync(adminHtml, readFileSync(adminHtml, 'utf8').replace('connect-src \'self\' blob: https://api.github.com', 'connect-src \'self\' blob: https://api.github.com http://127.0.0.1:*'));
+} catch { /* admin not built yet */ }

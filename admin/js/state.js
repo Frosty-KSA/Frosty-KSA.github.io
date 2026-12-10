@@ -17,6 +17,8 @@ export const state = {
 const listeners = new Set();
 export const onChange = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
 const emit = () => listeners.forEach((fn) => { try { fn(state); } catch (e) { console.error(e); } });
+/** Tell the UI something changed without marking content as edited (e.g. deploy status). */
+export const notify = () => emit();
 
 let saveTimer = 0;
 let saving = Promise.resolve();

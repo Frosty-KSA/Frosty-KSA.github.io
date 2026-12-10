@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 const sha1 = (data) => createHash('sha1').update(data).digest('hex');
 const blobSha = (buf) => sha1(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf]));
 
-export async function createMockGitHub({ owner = 'test-owner', repo = 'test-repo', branch = 'main', files = {}, token = 'good-token', readOnlyToken = 'ro-token' } = {}) {
+export async function createMockGitHub({ port = 0, owner = 'test-owner', repo = 'test-repo', branch = 'main', files = {}, token = 'good-token', readOnlyToken = 'ro-token' } = {}) {
   const blobs = new Map(); const trees = new Map(); const commits = new Map(); const refs = new Map();
   const builds = []; const calls = []; const faults = [];
   const opts = { pagesEnabled: true, pagesForbidden: false, buildPollsUntilDone: 1, buildFails: false };
@@ -31,10 +31,12 @@ export async function createMockGitHub({ owner = 'test-owner', repo = 'test-repo
   }
   refs.set(branch, putCommit(putTree(init), [], 'Initial commit'));
 
-  const send = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(body === undefined ? '' : JSON.stringify(body)); };
+  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept, X-GitHub-Api-Version', 'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS' };
+  const send = (res, status, body) => { res.writeHead(status, { 'Content-Type': 'application/json', ...CORS }); res.end(body === undefined ? '' : JSON.stringify(body)); };
   const err = (res, status, message) => send(res, status, { message });
 
   const server = createServer(async (req, res) => {
+    if (req.method === 'OPTIONS') { res.writeHead(204, CORS); res.end(); return; }
     const url = new URL(req.url, 'http://x');
     let body = '';
     for await (const c of req) body += c;
@@ -142,8 +144,8 @@ export async function createMockGitHub({ owner = 'test-owner', repo = 'test-repo
     return err(res, 404, `Mock: no route for ${req.method} ${p}`);
   });
 
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const { port } = server.address();
+  await new Promise((r) => server.listen(port, '127.0.0.1', r));
+  port = server.address().port;
   const fileAt = (path, ref = branch) => {
     const sha = refs.get(ref) || ref; const t = trees.get(commits.get(sha).tree);
     const e = t.get(path); return e ? blobs.get(e.sha) : null;
