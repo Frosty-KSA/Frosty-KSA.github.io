@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mockup A — Telemetry · Mohammed Hashem</title>
+<link rel="preload" href="../fonts/archivo-5.3.1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script>
+  // Theme before paint (no flash)
+  (function () {
+    var t = localStorage.getItem('mockup-theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Mohammed Hashem — home">
+    <span class="mark__a">MOHAMMED</span>
+    <span class="mark__b">HASHEM</span>
+  </a>
+  <div class="top__actions">
+    <a class="pill" href="#contact">Contact</a>
+    <button class="sq" id="themeBtn" type="button" aria-label="Switch colour theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg>
+    </button>
+    <button class="sq" type="button" aria-label="Open menu (mockup)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M10 15h10"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" data-lap="01" aria-labelledby="hero-h">
+    <svg class="traces" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+      <path id="trSpd" class="trace trace--a" d=""/>
+      <path id="trThr" class="trace trace--b" d=""/>
+      <path id="trBrk" class="trace trace--c" d=""/>
+    </svg>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="mono hero__eyebrow"><span class="dot"></span> Engineering student · F1 aerodynamics</p>
+      <h1 id="hero-h" class="stack">
+        <span class="stack__line stack__line--outline" data-split>MOHAMMED</span>
+        <span class="stack__line stack__line--accent" data-split>HASHEM</span>
+      </h1>
+      <p class="hero__tag placeholder">[PLACEHOLDER: tagline — edit in /admin → Settings]</p>
+    </div>
+    <dl class="hero__readout mono" aria-label="Key figures">
+      <div><dt>SEASONS LED</dt><dd data-count="3">3</dd></div>
+      <div><dt>BEST REGIONAL</dt><dd>P<span data-count="2">2</span></dd></div>
+      <div><dt>LIGHTEST CAR</dt><dd><span data-count="50.8" data-dec="1">50.8</span><small> g</small></dd></div>
+    </dl>
+    <p class="hero__scroll mono" aria-hidden="true">SCROLL ↓</p>
+  </section>
+
+  <!-- TOOLS MARQUEE -->
+  <div class="marquee" aria-label="Tools">
+    <div class="marquee__track" id="marquee">
+      <span>FUSION 360</span><i>/</i><span>XFLR5</span><i>/</i><span>ANSYS FLUENT</span><i>/</i><span>ANSYS DISCOVERY</span><i>/</i><span>ONSHAPE</span><i>/</i><span>3D PRINTING</span><i>/</i><span>PA6-CF</span><i>/</i><span>BLENDER</span><i>/</i>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about wrap" data-lap="02" aria-labelledby="about-h">
+    <h2 id="about-h" class="stack stack--sm reveal"><span>ABOUT</span><span class="accent">THE ENGINEER</span></h2>
+    <div class="about__body reveal">
+      <p class="placeholder">[PLACEHOLDER: bio — edit in /admin → Settings → Bio]</p>
+      <p class="muted">Led the engineering side of three F1 in Schools / STEM Racing teams (2023 to 2025). Currently Mechanical Design &amp; Structures Engineer on the DRAGSAT CanSat 2027 team.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED: pinned horizontal "lap" -->
+  <section class="lap" id="lap" data-lap="03" aria-labelledby="work-h">
+    <div class="lap__sticky">
+      <div class="lap__head wrap">
+        <h2 id="work-h" class="stack stack--sm"><span>SELECTED</span><span class="accent">WORK</span></h2>
+        <p class="mono lap__hint">SECTOR <span id="sectorNo">1</span> / 4</p>
+      </div>
+      <div class="lap__track" id="track">
+        <article class="card" tabindex="0">
+          <div class="card__media"><span class="mono">[MEDIA PLACEHOLDER — car render]</span></div>
+          <div class="card__meta mono"><span class="card__s">S1</span> 2023 · HEAD &amp; DESIGN ENGINEER · P2 REGIONALS</div>
+          <h3 class="card__t">Team Engine</h3>
+          <p class="card__d">F1 in Schools, Jeddah. Fusion 360 + Autodesk CFD. 4 design iterations, final car 50.8 g.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card__media"><span class="mono">[MEDIA PLACEHOLDER — wind tunnel test]</span></div>
+          <div class="card__meta mono"><span class="card__s">S2</span> 2023–24 · HEAD ENGINEER · P7 NATIONALS</div>
+          <h3 class="card__t">Team Gamma</h3>
+          <p class="card__d">NACA 4414-based wing, XFLR5 + ANSYS, GUNT HM 170 wind tunnel. SLA resin chosen after FDM/SLA/SLS trials.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card__media"><span class="mono">[MEDIA PLACEHOLDER — catamaran chassis]</span></div>
+          <div class="card__meta mono"><span class="card__s">S3</span> 2025 · HEAD OF ENGINEERING · P4 REGIONALS</div>
+          <h3 class="card__t">Velo Racing</h3>
+          <p class="card__d">Catamaran chassis on the SD7032 airfoil, printed in PA6-CF. 50% scale testing in the KSU wind tunnel.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="card__media"><span class="mono">[MEDIA PLACEHOLDER — morphing shell]</span></div>
+          <div class="card__meta mono"><span class="card__s">S4</span> RESEARCH · PERSONAL</div>
+          <h3 class="card__t">ShellMorph</h3>
+          <p class="card__d">A continuous-surface morphing airfoil compared against a flapped wing across takeoff, cruise and landing.</p>
+        </article>
+      </div>
+      <div class="lap__bar" aria-hidden="true"><span id="lapFill"></span></div>
+    </div>
+  </section>
+
+  <!-- TIMELINE as lap table -->
+  <section class="table wrap" data-lap="04" aria-labelledby="tl-h">
+    <h2 id="tl-h" class="stack stack--sm reveal"><span>LAP</span><span class="accent">HISTORY</span></h2>
+    <ol class="rows">
+      <li class="row reveal"><span class="mono row__y">2023</span><span class="row__t">Team Engine</span><span class="row__r">Head &amp; Design Engineer</span><span class="mono row__p">P2 · P18</span></li>
+      <li class="row reveal"><span class="mono row__y">2023–24</span><span class="row__t">Team Gamma</span><span class="row__r">Head Engineer</span><span class="mono row__p">P2 · P7</span></li>
+      <li class="row reveal"><span class="mono row__y">2025</span><span class="row__t">Velo Racing</span><span class="row__r">Head of Engineering</span><span class="mono row__p">P4</span></li>
+      <li class="row reveal"><span class="mono row__y">NOW</span><span class="row__t">DRAGSAT · CanSat 2027</span><span class="row__r">Mechanical Design &amp; Structures</span><span class="mono row__p">LIVE</span></li>
+    </ol>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact wrap" id="contact" data-lap="05" aria-labelledby="ct-h">
+    <h2 id="ct-h" class="stack reveal"><span class="stack__line--outline">GET IN</span><span class="accent">TOUCH</span></h2>
+    <div class="contact__links reveal">
+      <a href="mailto:mh15092008@gmail.com" class="clink"><span class="mono">EMAIL</span>mh15092008@gmail.com</a>
+      <a href="https://www.linkedin.com/in/mohammed-hashem-b79a24286/" class="clink"><span class="mono">LINKEDIN</span>mohammed-hashem</a>
+      <a href="https://github.com/Frosty-KSA" class="clink"><span class="mono">GITHUB</span>Frosty-KSA</a>
+      <a href="#" class="clink clink--cv"><span class="mono">CV</span>[PLACEHOLDER: upload CV in /admin]</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap mono">© Mohammed Hashem · MOCKUP A · TELEMETRY</footer>
+
+<div class="lapc mono" aria-hidden="true"><span>LAP</span> <b id="lapNo">01</b>/05</div>
+
+<script type="module" src="./script.js"></script>
+</body>
+</html>
