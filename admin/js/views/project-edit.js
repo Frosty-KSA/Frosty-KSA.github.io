@@ -8,6 +8,7 @@ import { listEditor } from '../ui/list-editor.js';
 import { mediaPanels } from './project-media.js';
 import { deleteProject } from './projects.js';
 import { siteUrl } from '../config.js';
+import { TEMPLATE_INFO } from '../../../js/shared/templates.js';
 
 export function render({ params, go }) {
   const p = state.doc.projects.find((x) => x.id === params[0]);
@@ -33,6 +34,9 @@ export function render({ params, go }) {
       h('div.btn-row',
         h('button.btn.btn--ghost', { type: 'button', onclick: preview }, icon('eye'), 'Preview'),
         h('button.btn.btn--ghost.btn--danger-text', { type: 'button', onclick: () => deleteProject(p, { go }) }, icon('trash'), 'Delete'))),
+    TEMPLATE_INFO[p.template]?.media.length ? h('details.tpl-hint',
+      h('summary', `Template: ${TEMPLATE_INFO[p.template].label} — suggested media`),
+      h('ul', TEMPLATE_INFO[p.template].media.map((m) => h('li', m)))) : null,
 
     section('Visibility',
       statusControl(p),

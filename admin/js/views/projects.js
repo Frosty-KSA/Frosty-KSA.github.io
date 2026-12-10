@@ -1,10 +1,11 @@
 // Projects list: drag to reorder (= order on the site), status, featured, add, delete (with file clean-up offer).
 import { h, icon } from '../../../js/shared/dom.js';
 import { emptyProject, slugify } from '../../../js/shared/schema.js';
+import { TEMPLATE_INFO, templateFields } from '../../../js/shared/templates.js';
 import { collectAssetRefs } from '../../../js/shared/asset-refs.js';
 import { state, touch, markDeleted } from '../state.js';
 import { listEditor } from '../ui/list-editor.js';
-import { openDialog, promptDialog } from '../ui/dialog.js';
+import { openDialog } from '../ui/dialog.js';
 import { thumb } from '../ui/asset-picker.js';
 import { toast } from '../ui/toast.js';
 
@@ -43,9 +44,25 @@ export async function deleteProject(project, { go } = {}) {
 }
 
 export async function addProject(go) {
-  const title = await promptDialog('New project', { label: 'Project title', required: true, confirmLabel: 'Create', help: 'It starts as a draft, so it is not shown on the site until you set it to Published.' });
+  const input = h('input.input', { type: 'text', 'aria-describedby': 'np-help' });
+  const err = h('p.field__error', { hidden: true }, 'Type a title first.');
+  let tpl = 'blank';
+  const cards = Object.entries(TEMPLATE_INFO).map(([id, t]) => h('label.tpl-card',
+    h('input', { type: 'radio', name: 'tpl', value: id, checked: id === 'blank', onchange: () => { tpl = id; } }),
+    h('span.tpl-card__body', h('b', t.label), h('span', t.description))));
+  const ok = await openDialog({
+    title: 'New project', wide: true,
+    content: h('div.new-project',
+      h('label.field', h('span.field__label', 'Project title'), input,
+        h('span.field__help#np-help', 'It starts as a draft, so it is not shown on the site until you set it to Published.'), err),
+      h('fieldset.tpl-grid', h('legend.field__label', 'Start from'), cards),
+      h('p.field__help', 'Templates add headings and [PLACEHOLDER: …] prompts only — no facts. The dashboard lists every placeholder still to fill.')),
+    buttons: [{ label: 'Cancel', value: false }, { label: 'Create', value: true, kind: 'primary',
+      onClick: () => { if (!input.value.trim()) { err.hidden = false; input.focus(); return false; } return true; } }],
+  });
+  const title = ok && input.value.trim();
   if (!title) return;
-  const p = emptyProject({ title: { en: title }, slug: slugify(title) });
+  const p = emptyProject({ title: { en: title }, slug: slugify(title), ...templateFields(tpl, state.doc) });
   state.doc.projects.unshift(p);
   touch();
   go(`project/${p.id}`);

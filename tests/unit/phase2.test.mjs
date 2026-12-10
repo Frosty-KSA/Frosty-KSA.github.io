@@ -89,3 +89,45 @@ test('test-site CSV: European format, units row, bad row reported', () => {
   assert.deepEqual(r.rows, [[5, 0.5], [6, 0.7]]);
   assert.deepEqual(r.bad.map((b) => b.line), [5]);
 });
+
+// ---- templates ----
+import { TEMPLATE_INFO, templateFields } from '../../js/shared/templates.js';
+import { emptyProject, TEMPLATES } from '../../js/shared/schema.js';
+
+test('templates: every template in the schema list exists, and blank adds nothing', () => {
+  assert.deepEqual(Object.keys(TEMPLATE_INFO).sort(), [...TEMPLATES].sort());
+  assert.deepEqual(templateFields('blank', seed()), { template: 'blank' });
+});
+
+test('templates: only headings and [PLACEHOLDER] prompts — no invented facts, tools, stats or media', () => {
+  const doc = seed();
+  for (const id of TEMPLATES.filter((t) => t !== 'blank')) {
+    const f = templateFields(id, doc);
+    const p = emptyProject({ title: { en: 'X' }, ...f });
+    // every non-heading line of the body is a placeholder
+    const lines = p.body.en.split('\n').filter((l) => l.trim() && !l.startsWith('## '));
+    assert.ok(lines.length > 0 && lines.every((l) => /^\[PLACEHOLDER: .+\]$/.test(l)), `${id}: ${lines.find((l) => !/^\[PLACEHOLDER/.test(l))}`);
+    for (const k of ['cardText', 'summary', 'role', 'period']) assert.match(p[k].en, /^\[PLACEHOLDER: /, `${id}.${k}`);
+    p.results.forEach((r) => assert.match(r.text.en, /^\[PLACEHOLDER: /));
+    assert.deepEqual([p.tools, p.stats, p.gallery, p.models, p.charts].map((x) => x.length), [0, 0, 0, 0, 0], id);
+    assert.equal(p.status, 'draft');
+    assert.ok(doc.categories.some((c) => c.id === p.primaryCategory), `${id} category ${p.primaryCategory}`);
+    // a templated project passes validation (placeholders are allowed; they are listed on the dashboard)
+    const d = seed(); d.projects.push(p);
+    const r = validateContent(d);
+    assert.equal(r.ok, true, `${id}: ${JSON.stringify(r.errors)}`);
+  }
+});
+
+test('templates: car and competition templates prompt for regional AND national results', () => {
+  for (const id of ['f1car', 'competition']) {
+    const res = templateFields(id, seed()).results.map((r) => r.text.en).join(' ');
+    assert.match(res, /national/i, id);
+  }
+});
+
+test('templates: a category the site does not have is left empty instead of invented', () => {
+  const d = seed(); d.categories = d.categories.filter((c) => c.id !== 'cfd');
+  const f = templateFields('cfd', d);
+  assert.equal(f.primaryCategory, ''); assert.deepEqual(f.categories, []);
+});

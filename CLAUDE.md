@@ -79,7 +79,7 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 ```
 index.html projects.html project.html(?id=p_…) 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
 css/        base.css cards.css home.css project.css
-js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js
+js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js
 js/site/    theme-init.js boot.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
             project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
 data/       content.json version.json
@@ -169,7 +169,8 @@ skills, sections, strings, settings, media, history).
 - [x] Smart CSV charts: parser `js/shared/csv.js` (delimiter, decimal comma, units in header/units row/cells, comments,
       bad rows with line numbers), own SVG renderer `js/shared/chart.js` (shared by site + admin preview), site
       `js/site/charts.js` (lazy CSV fetch), styles `css/chart.css`, admin `views/project-charts.js`
-- [ ] Templates
+- [x] Templates (`js/shared/templates.js`): picked in the New project dialog; headings + [PLACEHOLDER] prompts only,
+      results prompt for regional AND national; suggested-media hint in the editor
 - [ ] Image quality options
 - [ ] Improved 3D loading (ASCII→binary STL already done in Phase 1)
 - [ ] Unused-file clean-up (basic tool done in Phase 1; extend)
