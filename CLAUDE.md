@@ -109,6 +109,17 @@ sections, strings, settings, media, history), `workers/image.worker.js`.
   in a worker; alt text required for images. Usage check before deleting files.
 - Repo is public: banner says drafts/hidden items are hidden on the site but readable in the repo.
 
+## Implementation notes (things a future session must know)
+- `lib/three-0.170.0/OrbitControls.js` is patched: it imports `./three.module.min.js` instead of bare `three` (no import map,
+  because the CSP forbids inline scripts). STL parsing is our own `js/shared/stl.js` (worker `js/site/stl.worker.js`), not STLLoader.
+- Public pages have a CSP meta tag (`script-src 'self'`); no inline scripts. Theme is set pre-paint by `js/site/theme-init.js`.
+  GoatCounter (Phase 3) must add its script/connect origins to the CSP of every page.
+- 404.html uses `<base href="/">` and root-absolute paths because GitHub Pages serves it at any depth.
+- `.md`, `.sec__head`, placeholders live in `css/base.css`; `[hidden]` is forced to `display:none`.
+- Light accent is `#C90D55` (5.15:1 on paper) — `#E0115F` failed WCAG AA for small text.
+- LTR islands (3D viewer, lightbox stage, future slider/charts) use `dir="ltr"`; `isolateTechTerms()` wraps Re/Cd/units in `<bdi dir="ltr">`.
+- Test site with fake media: `node tests/make-test-site.mjs && node tests/serve.mjs 8090 tests/.tmp/site` (git-ignored).
+
 ## Testing rules
 - Always test through a local HTTP server: `node tests/serve.mjs 8080` (binds 0.0.0.0, prints LAN URL). Never file://.
   If something fails, check that first.
@@ -125,10 +136,10 @@ sections, strings, settings, media, history), `workers/image.worker.js`.
 - [x] Step 2 mockups A + C built, A chosen with C's card glow; /mockups deleted
 - [x] Step 3 CLAUDE.md created
 ### Phase 1 (core)
-- [ ] Scaffolding, vendored libs, config files
-- [ ] Shared modules: schema, strings registry, validate, migrate, i18n, markdown + seed content.json + unit tests
-- [ ] Site design system + home (hero, marquee, about, pinned lap w/ glow, timeline, awards, skills, contact)
-- [ ] Projects list (filters) + project detail (gallery/lightbox, PDF, video, stats, tools, results) + STL viewer
+- [x] Scaffolding, vendored libs, config files
+- [x] Shared modules: schema, strings registry, validate, migrate, i18n, markdown + seed content.json + unit tests
+- [x] Site design system + home (hero, marquee, about, pinned lap w/ glow, timeline, awards, skills, contact)
+- [x] Projects list (filters) + project detail (gallery/lightbox, PDF, video, stats, tools, results) + STL viewer
 - [ ] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
 - [ ] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
 - [ ] Admin: history + non-destructive restore

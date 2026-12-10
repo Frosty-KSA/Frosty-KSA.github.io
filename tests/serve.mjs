@@ -1,12 +1,13 @@
 // Minimal static file server for local testing (never test via file://).
-// Usage: node tests/serve.mjs [port]   → serves the repo root.
+// Usage: node tests/serve.mjs [port] [rootDir]   → serves the repo root (or rootDir, e.g. a test copy).
+// Like GitHub Pages: missing files get /404.html with status 404.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
 
-const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const ROOT = resolve(process.argv[3] || fileURLToPath(new URL('..', import.meta.url)));
 const PORT = Number(process.argv[2] || process.env.PORT || 8080);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -30,7 +31,8 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(body);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain' }).end('404');
+    const page = await readFile(join(ROOT, '404.html')).catch(() => null);
+    res.writeHead(404, { 'Content-Type': page ? 'text/html; charset=utf-8' : 'text/plain' }).end(page || '404');
   }
 }).listen(PORT, '0.0.0.0', () => {
   console.log(`Serving ${ROOT} at http://localhost:${PORT}/`);

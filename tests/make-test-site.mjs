@@ -1,0 +1,42 @@
+// Builds a throwaway copy of the site in tests/.tmp/site with test media (git-ignored, never published).
+// Usage: node tests/make-test-site.mjs   then   node tests/serve.mjs 8090 tests/.tmp/site
+import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { makePng, makeWingStlAscii, makePdf } from './fixtures.mjs';
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const OUT = join(ROOT, 'tests', '.tmp', 'site');
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+for (const item of ['index.html', 'projects.html', 'project.html', '404.html', 'favicon.svg', 'robots.txt', 'css', 'js', 'lib', 'fonts', 'data', 'admin']) {
+  try { cpSync(join(ROOT, item), join(OUT, item), { recursive: true }); } catch { /* optional */ }
+}
+const A = (p, buf) => { mkdirSync(join(OUT, p, '..'), { recursive: true }); writeFileSync(join(OUT, p), buf); };
+A('assets/img/test-hero.png', makePng(1600, 900, { seed: 1 }));
+A('assets/img/test-cfd.png', makePng(1200, 800, { seed: 3 }));
+A('assets/img/test-photo.png', makePng(900, 1200, { seed: 5 }));
+A('assets/models/test-wing.stl', makeWingStlAscii());
+A('assets/docs/test-doc.pdf', makePdf('Test document for the PDF embed'));
+
+const doc = JSON.parse(readFileSync(join(OUT, 'data/content.json'), 'utf8'));
+const meta = (alt, kind) => ({ alt: { en: alt }, kind, bytes: 0 });
+doc.assets = {
+  'assets/img/test-hero.png': meta('Test hero image', 'image'),
+  'assets/img/test-cfd.png': meta('Test CFD plot', 'image'),
+  'assets/img/test-photo.png': meta('Test photo', 'image'),
+  'assets/models/test-wing.stl': meta('', 'model'),
+  'assets/docs/test-doc.pdf': meta('', 'pdf'),
+};
+const p = doc.projects.find((x) => x.slug === 'team-gamma');
+p.hero = { asset: 'assets/img/test-hero.png', alt: { en: 'Test hero image' } };
+p.gallery = [
+  { id: 'g1', asset: 'assets/img/test-cfd.png', alt: { en: 'Test CFD plot' }, caption: { en: 'Test caption: Cd = 0.42 at 20 m/s' }, kind: 'cfd' },
+  { id: 'g2', asset: 'assets/img/test-photo.png', alt: { en: 'Test photo' }, caption: { en: 'Test photo caption' }, kind: 'photo' },
+];
+p.models = [{ id: 'm1', asset: 'assets/models/test-wing.stl', preview: '', alt: { en: 'Test wing model' }, title: { en: 'Test NACA 0012 wing' } }];
+p.documents = [{ id: 'd1', asset: 'assets/docs/test-doc.pdf', title: { en: 'Test PDF' } }];
+// one deliberately broken project to check the site skips it instead of failing
+doc.projects.push({ id: 'p_broken01', status: 'published', title: null });
+writeFileSync(join(OUT, 'data/content.json'), JSON.stringify(doc, null, 2));
+console.log('Test site written to', OUT);

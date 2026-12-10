@@ -23,7 +23,9 @@ export function renderMarkdown(md) {
   if (!md) return '';
   const shifted = String(md).replace(/^(#{1,5})\s/gm, (m, h) => `#${h} `);
   const html = marked.parse(shifted);
-  return DOMPurify.sanitize(html, { ...ALLOWED, ADD_ATTR: ['target', 'rel'] });
+  const safe = DOMPurify.sanitize(html, { ...ALLOWED, ADD_ATTR: ['target', 'rel'] });
+  // Make unfilled placeholders stand out (text is already escaped, so this cannot inject markup)
+  return safe.replace(/\[PLACEHOLDER:[^\]<]*\]/g, (m) => `<span class="placeholder-text">${m}</span>`);
 }
 
 // Technical tokens: coefficients, airfoils, materials, numbers with units.
@@ -33,7 +35,7 @@ export const TECH_RE = /(\b(?:Re|Cd|Cl|Cm|Cp|CdA|ClA|L\/D|NACA\s?\d{4,5}|SD\d{4}
 export function isolateTechTerms(root) {
   if (!root || typeof document === 'undefined') return;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => (n.parentElement?.closest('bdi, code, pre, script, style, [dir="ltr"]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    acceptNode: (n) => (n.parentElement?.closest('bdi, code, pre, script, style, [data-ltr-island]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
   });
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
