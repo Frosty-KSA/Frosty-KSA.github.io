@@ -183,3 +183,11 @@ h3 { font-size: 1rem; }
 .history__body { margin: .35rem 0 0; font: 12px/1.5 var(--mono); color: var(--muted); white-space: pre-wrap; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.size-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: .6rem 0; }
+.size-table th, .size-table td { text-align: start; padding: .35rem .4rem; border-bottom: 1px solid var(--line); }
+.size-table td { text-align: end; font-variant-numeric: tabular-nums; }
+.size-table thead th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.size-table thead th:not(:first-child) { text-align: end; }
+.size-largest ol { margin: .4rem 0 0; padding-inline-start: 1.4rem; }
+.size-largest li { overflow-wrap: anywhere; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,13 +1,13 @@
 // Dashboard: what is unpublished, what still needs filling in, repo size, quick links.
 import { h, icon } from '../../../js/shared/dom.js';
 import { validateContent } from '../../../js/shared/validate.js';
-import { REPO_WARN_BYTES } from '../../../js/shared/schema.js';
 import { state, isDirty, changeSummary } from '../state.js';
 import { describePath } from '../paths.js';
 import { fmtBytes } from '../upload.js';
 import { unusedAssets } from '../ui/cleanup.js';
 import { assetSize } from '../ui/asset-picker.js';
 import { siteUrl } from '../config.js';
+import { storageBody } from '../ui/storage.js';
 
 /** Every localized text still containing [PLACEHOLDER…], with where it is. */
 export function findPlaceholders(doc) {
@@ -32,8 +32,6 @@ export function render({ go }) {
   const missingAlt = Object.entries(doc.assets || {}).filter(([p, a]) => a.kind === 'image' && !a.alt?.en);
   const projects = doc.projects || [];
   const count = (s) => projects.filter((p) => p.status === s).length;
-  const repoKb = state.repoInfo?.size || 0;
-  const repoBytes = repoKb * 1024;
 
   const card = (title, body, cls = '') => h(`section.panel${cls}`, h('h2.panel__title', title), h('div.panel__body', body));
   const stat = (n, label, route) => h('a.stat', { href: `#/${route}` }, h('span.stat__n', String(n)), h('span.stat__l', label));
@@ -59,14 +57,7 @@ export function render({ go }) {
     !v.ok && card(`Problems that block publishing (${v.errors.length})`, h('ul.todo', v.errors.map((e) => place(e.path, e.msg))), '.panel--error'),
     v.warnings.length > 0 && card(`Warnings (${v.warnings.length})`, h('ul.todo', v.warnings.map((e) => place(e.path, e.msg)))),
     h('div.grid-2',
-      card('Repository', [
-        h('p', `Size on GitHub: about ${fmtBytes(repoBytes)} (updated by GitHub a few minutes after publishing).`),
-        h('div.meter', { role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': 1024, 'aria-valuenow': Math.round(repoBytes / 1048576), 'aria-label': 'Repository size' },
-          h('span', { style: { width: `${Math.min(100, (repoBytes / (1024 * 1048576)) * 100)}%` } })),
-        h('p.muted', 'GitHub Pages sites should stay under 1 GB. Delete unused files in Media to free space.'),
-        unusedLine(),
-        repoBytes > REPO_WARN_BYTES && h('p.warn', icon('alert'), ' The repository is getting large. Remove unused or oversized files.'),
-      ]),
+      card('Storage', [...storageBody(), unusedLine()]),
       card('Connection', [
         h('p', 'Editing ', h('b', `${state.cfg.owner}/${state.cfg.repo}`), ` · branch ${state.cfg.branch}`),
         state.pagesAccess === 'missing-permission' && h('p.warn', icon('alert'), ' Your token cannot read GitHub Pages status, so deploy progress will not be shown. Add “Pages: Read” to the token to see it.'),

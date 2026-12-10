@@ -94,7 +94,7 @@ save state, Preview, Publish), `config.js` (owner/repo/branch/apiBase, overridab
 localStorage `mh-admin-token`, access check), `github-api.js`, `base64.js`, `repo.js`, `publish.js`, `publish-ui.js`,
 `restore.js` (history + restore), `deploy-status.js`, `store.js` (IndexedDB `mh-admin`), `state.js` (working copy, dirty,
 autosave, pending files), `upload.js` + `workers/upload.worker.js` + `media-tools.js` (EXIF strip, STL→binary, hash),
-`generated.js` (share pages/sitemap/OG on publish+restore), `paths.js`, `ui/` (dialog, toast, fields, list-editor, md-editor, asset-picker),
+`ui/storage.js` (dashboard storage card), `generated.js` (share pages/sitemap/OG on publish+restore), `paths.js`, `ui/` (dialog, toast, fields, list-editor, md-editor, asset-picker),
 `views/` (login, dashboard, projects, project-edit, project-media, collections [timeline/awards/certificates/categories],
 skills, sections, strings, settings, media, history).
 
@@ -196,7 +196,9 @@ skills, sections, strings, settings, media, history).
       public page; script-src stays 'self'). Never counts preview, local/private hosts, DNT/GPC, or a browser that logged
       into admin (`localStorage.skipgc`, switch in Settings). webdriver → b=153 (ignored by GoatCounter). Settings section with
       setup steps; dashboard link.
-- [ ] Repo size details
+- [x] Repo size details: dashboard "Storage" card (`admin/js/ui/storage.js`, pure `storageSummary` unit-tested): uploaded
+      files now / after next publish (+upload / −delete), by type, largest 5, files > 25 MB, warning near 1 GB, and
+      GitHub's whole-repo size (includes history; explained that it never goes down).
 - [ ] README
 
 ## Session log
