@@ -1,0 +1,12 @@
+# Keep text files LF in the repo (matches what the admin panel writes through the GitHub API)
+* text=auto eol=lf
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.woff2 binary
+*.stl binary
+*.pdf binary
