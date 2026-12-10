@@ -60,9 +60,16 @@ export function renderDocument(d) {
   if (!d?.asset) return null;
   const url = assetUrl(d.asset);
   const title = loc(d.title) || d.asset.split('/').pop();
+  // The PDF (and the browser's PDF viewer) only loads when the block comes near the screen.
+  const slot = h('div.doc__frame.doc__frame--wait', h('a.pill.pill--ghost', { href: url, target: '_blank', rel: 'noopener' }, icon('file'), t('project.openPdf')));
+  const mount = () => slot.replaceWith(h('object.doc__frame', { data: url, type: 'application/pdf', 'aria-label': title },
+    h('a.pill.pill--ghost', { href: url, target: '_blank', rel: 'noopener' }, icon('file'), t('project.openPdf'))));
+  if (typeof IntersectionObserver === 'function') {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: '300px 0px' });
+    io.observe(slot);
+  } else queueMicrotask(mount);
   return h('figure.doc',
-    h('object.doc__frame', { data: url, type: 'application/pdf', 'aria-label': title },
-      h('a.pill.pill--ghost', { href: url, target: '_blank', rel: 'noopener' }, icon('file'), t('project.openPdf'))),
+    slot,
     h('figcaption.doc__cap', h('strong', title),
       h('a.mono', { href: url, target: '_blank', rel: 'noopener' }, t('project.openPdf'), ' ', icon('external'))));
 }

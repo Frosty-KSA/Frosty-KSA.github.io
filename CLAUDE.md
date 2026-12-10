@@ -188,3 +188,6 @@ skills, sections, strings, settings, media, history).
 - 2026-12-10: Owner request: hero stats → 3 seasons / P2 best regional (Engine + Gamma) / P7 best national (Gamma 2023–24),
   50.8 g removed from the strip; stats get a caption; awards show the national result alongside.
 - 2026-12-10: Fixed deploy-status getting stuck on mislabelled Pages builds (found by the real E2E). Full suite 140 pass / 0 fail. Phase 1 approved; Phase 2 started.
+- 2026-12-10: Phase 2 built (slider, CSV charts, templates, image quality, 3D loading, clean-up) + PDF embeds now mount lazily.
+  Full suite 257 pass / 0 fail incl. real portfolio-test; Lighthouse real pages mobile 94–96 / desktop 99–100, a11y 100.
+  Waiting for owner approval of Phase 2.
