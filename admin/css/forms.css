@@ -21,6 +21,9 @@ select.input { cursor: pointer; }
 select[data-status="published"] { color: var(--ok); }
 select[data-status="draft"] { color: var(--warn); }
 .inline-fields { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); align-items: end; }
+.stat-fields { grid-template-columns: 1fr 1fr; }
+.stat-fields > :nth-child(3), .stat-fields > :nth-child(4) { grid-column: 1 / -1; }
+@media (min-width: 1000px) { .stat-fields { grid-template-columns: 6.5rem 6.5rem minmax(0, 1fr) minmax(0, 1.4fr) auto; } .stat-fields > :nth-child(3), .stat-fields > :nth-child(4) { grid-column: auto; } }
 .fields { display: grid; gap: 1rem; }
 @media (min-width: 760px) { .fields { grid-template-columns: 1fr 1fr; } .fields > .field--wide, .fields > .field:has(.seg), .fields > .field:has(textarea) { grid-column: 1 / -1; } }
 

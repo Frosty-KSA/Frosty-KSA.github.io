@@ -47,7 +47,7 @@ export function heroSection(doc, sec) {
   svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
   svg.innerHTML = [['a', 7, 330, 90], ['b', 19, 560, 140], ['c', 31, 700, 60]]
     .map(([k, seed, base, amp]) => `<path class="trace trace--${k}" d="${tracePath(seed, base, amp)}"/>`).join('');
-  const stats = (s.heroStats || []).filter((x) => x.visible !== false && loc(x.label));
+  const stats = (s.heroStats || []).filter((x) => x.visible !== false && String(x.value ?? '').trim() && loc(x.label));
   return h('section.hero', { id: sec.id, 'aria-labelledby': 'hero-name' },
     svg, h('div.hero__grid', { 'aria-hidden': 'true' }),
     h('div.hero__inner',
@@ -56,7 +56,8 @@ export function heroSection(doc, sec) {
       txt(s.tagline, 'p', 'hero__tag')),
     stats.length ? h('dl.hero__readout.mono', stats.map((x) => h('div',
       h('dt', loc(x.label)),
-      h('dd', /^\d+(\.\d+)?$/.test(x.value) ? h('span', { dataset: { count: x.value } }, x.value) : x.value, x.unit && h('small', x.unit))))) : null,
+      h('dd', /^\d+(\.\d+)?$/.test(x.value) ? h('span', { dataset: { count: x.value } }, x.value) : x.value, x.unit && h('small', x.unit)),
+      loc(x.caption) && h('dd.hero__cap', loc(x.caption))))) : null,
     h('p.hero__scroll.mono', { 'aria-hidden': 'true' }, t('hero.scroll'), icon('down')),
   );
 }
@@ -96,7 +97,9 @@ export function awardsSection(doc, sec) {
   if (!items.length) return null;
   const projects = new Set((doc.projects || []).filter(isVisible).map((p) => p.id));
   return shell(sec, 'awards', h('div.podium', items.map((a) => {
-    const inner = [h('span.mono.muted', txt(a.date)), h('span.award__pos', txt(a.title)), h('span.award__t.muted', txt(a.event))];
+    // a second result shown alongside (e.g. the national placement next to a regional one)
+    const inner = [h('span.mono.muted', txt(a.date)), h('span.award__pos', txt(a.title)), h('span.award__t.muted', txt(a.event)),
+      loc(a.note) && h('span.award__note.mono', loc(a.note))];
     return a.projectId && projects.has(a.projectId)
       ? h('a.award.reveal', { href: projectUrl({ id: a.projectId }) }, inner)
       : h('div.award.reveal', inner);

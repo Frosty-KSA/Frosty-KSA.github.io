@@ -11,6 +11,8 @@ the next starts.
 
 ## Hard rules (owner's instructions — do not break)
 - Work on branch `dev`. **Never merge into or push to `main` without the owner's explicit approval.** `dev` is pushed to origin as backup.
+- Wherever a placement is shown, the national result appears alongside the regional one when there is one
+  (cards, timeline, project results, awards `note`). Unit test enforces it.
 - Never invent projects, achievements, numbers or text. Missing content = clearly marked `[PLACEHOLDER: …]`.
 - Never recover/reuse the old site. Never commit `/references` (git-ignored; design inspiration only).
 - No orange anywhere in the colour scheme. Do not copy landonorris.com layout/branding/text/colours.
@@ -48,7 +50,7 @@ Stacked headings use `\n` between lines; the last line is drawn in the accent co
 schemaVersion, updatedAt
 settings: name*, eyebrow*, tagline*, bio* (md), email, links[{id,kind,label*,url}], cv{asset,label*},
           theme{defaultMode, accentDark, accentLight, fontHeading, fontBody, fontMono},
-          analytics{goatcounterCode}, seo{description*, ogImage, siteUrl}, heroStats[{id,label*,value,unit,visible}],
+          analytics{goatcounterCode}, seo{description*, ogImage, siteUrl}, heroStats[{id,label*,value,unit,caption*,visible}],
           marquee[{id,text*}]
 home: sections[{id, type: hero|marquee|about|featured|timeline|awards|skills|certificates|contact|custom,
                 visible, title*, intro*, body* (custom only)}]           ← reorderable, custom sections addable
@@ -64,7 +66,7 @@ projects[{ id "p_xxxxxxxx" (permanent), slug, status published|draft|hidden, fea
            charts[{id,asset,title*,x{label*,unit},series[{key,name*,unit,visible}]}] (Phase 2)
            related[ids], links[{id,label*,url}] }]
 timeline[{id,status,period*,title*,org*,body*,projectId}]
-awards[{id,status,date*,title*,event*,projectId}]
+awards[{id,status,date*,title*,event*,note*,projectId}]   (note = result shown alongside, e.g. national)
 skills[{id,status,group*,items[{id,name*,note*}]}]
 certificates[{id,status,title*,issuer*,date*,asset}]
 assets{ "assets/…": {alt*, kind, width, height, bytes, keepOriginal, uploadedAt} }
@@ -162,3 +164,5 @@ skills, sections, strings, settings, media, history).
 - 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),
   a separate editable `cardText` per project, and every piece of site text editable in admin.
 - 2026-12-10: Admin panel built and tested against the mock API (30 unit+e2e tests and a headless-browser click-through, all pass); then real portfolio-test E2E 28/28 + browser publish, Lighthouse mobile 95–96 / desktop 99–100, a11y/BP/SEO 100.
+- 2026-12-10: Owner request: hero stats → 3 seasons / P2 best regional (Engine + Gamma) / P7 best national (Gamma 2023–24),
+  50.8 g removed from the strip; stats get a caption; awards show the national result alongside.

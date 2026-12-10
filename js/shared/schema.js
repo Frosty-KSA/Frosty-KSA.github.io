@@ -57,7 +57,9 @@ export function emptyProject(overrides = {}) {
 }
 
 export const emptyTimeline = () => ({ id: newId('t'), status: 'draft', period: L(''), title: L('New entry'), org: L(''), body: L(''), projectId: '' });
-export const emptyAward = () => ({ id: newId('a'), status: 'draft', date: L(''), title: L('New award'), event: L(''), projectId: '' });
+export const emptyAward = () => ({ id: newId('a'), status: 'draft', date: L(''), title: L('New award'), event: L(''), note: L(''), projectId: '' });
+/** One number in the hero stats strip: big value (+ unit), label above, optional small caption below. */
+export const emptyHeroStat = () => ({ id: newId('hs'), label: L(''), value: '', unit: '', caption: L(''), visible: true });
 export const emptySkillGroup = () => ({ id: newId('s'), status: 'draft', group: L('New group'), items: [] });
 export const emptySkill = () => ({ id: newId('si'), name: L(''), note: L('') });
 export const emptyCertificate = () => ({ id: newId('c'), status: 'draft', title: L('New certificate'), issuer: L(''), date: L(''), asset: '' });

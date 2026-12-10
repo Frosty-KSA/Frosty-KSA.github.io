@@ -38,6 +38,36 @@ test('seed content: every project has its own card text, Velo past tense, wind t
   for (const bad of ['python', 'javascript', 'c++', 'cnc']) assert.ok(!skills.includes(bad), `skills exclude ${bad}`);
 });
 
+test('hero stats strip: 3 / P2 / P7 with captions, no car weight', () => {
+  const st = seed().settings.heroStats;
+  assert.deepEqual(st.map((x) => [x.value, x.label.en]), [['3', 'Seasons leading engineering'], ['P2', 'Best regional finish'], ['P7', 'Best national finish']]);
+  assert.match(st[1].caption.en, /Team Engine.*Team Gamma/);
+  assert.match(st[2].caption.en, /Team Gamma, 2023/);
+  assert.ok(!JSON.stringify(st).includes('50.8'), 'car weight removed from the strip');
+});
+
+test('every regional placement is shown together with its national result', () => {
+  const d = seed();
+  const national = (p) => (p.results || []).map((r) => r.text.en).find((x) => /national/i.test(x));
+  for (const p of d.projects) {
+    const nat = national(p);
+    if (!nat) continue;
+    const place = nat.match(/^\d+\w\w/)[0];
+    assert.match(p.cardText.en, new RegExp(`${place} Nationals`), `card of ${p.slug}`);
+    for (const t of d.timeline.filter((x) => x.projectId === p.id)) assert.ok(t.body.en.includes(place), `timeline of ${p.slug}`);
+    for (const a of d.awards.filter((x) => x.projectId === p.id)) assert.equal(a.note?.en, nat, `award of ${p.slug}`);
+  }
+});
+
+test('validation of hero stats', () => {
+  const d = seed();
+  d.settings.heroStats.push({ id: 'hs1', label: { en: 'dup' }, value: '1', visible: true });
+  d.settings.heroStats.push({ id: 'hs_ok', label: { en: 'No number' }, value: '', visible: true });
+  const r = validateContent(d);
+  assert.ok(paths(r).includes('settings.heroStats[3].id'), 'duplicate id is an error');
+  assert.ok(r.warnings.some((w) => w.path === 'settings.heroStats[4].value'), 'missing number is a warning');
+});
+
 test('validation catches broken content', () => {
   const doc = seed();
   doc.projects[0].id = 'bad id';

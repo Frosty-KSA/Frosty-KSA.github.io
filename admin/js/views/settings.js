@@ -1,6 +1,6 @@
 // Settings: identity, contact links, CV, theme (colours + fonts), hero readouts, marquee, search & sharing.
 import { h, icon } from '../../../js/shared/dom.js';
-import { FONTS, THEME_MODES, LINK_KINDS, newId } from '../../../js/shared/schema.js';
+import { FONTS, THEME_MODES, LINK_KINDS, newId, emptyHeroStat } from '../../../js/shared/schema.js';
 import { state } from '../state.js';
 import { loc, text, select, color, toggle, section } from '../ui/fields.js';
 import { markdownField } from '../ui/md-editor.js';
@@ -53,12 +53,20 @@ export function render() {
       loc(s, 'tagline', 'Tagline (under the name)', { multiline: true, rows: 2, wide: true }),
       h('div.field--wide', markdownField(s, 'bio', 'About me (bio)', { rows: 8 }))),
 
-    section('Hero readouts',
-      h('p.field__help', 'The numbers under your name on the home page (they count up when the page loads).'),
+    section('Hero stats strip',
+      h('p.field__help', 'The numbers next to your name on the home page, shown left to right in this order. Drag or use the arrows to reorder. Plain numbers (like 3) count up when the page loads; text like P2 is shown as it is.'),
       listEditor({
-        items: s.heroStats, compact: true, addLabel: 'Add readout', name: (x) => `“${x.label?.en || 'this readout'}”`,
-        create: () => ({ id: newId('hs'), label: { en: '' }, value: '', unit: '', visible: true }),
-        render: (x) => h('div.inline-fields', loc(x, 'label', 'Label'), text(x, 'value', 'Value'), text(x, 'unit', 'Unit'), toggle(x, 'visible', 'Show')),
+        items: s.heroStats, addLabel: 'Add stat', name: (x) => `the stat “${x.value || ''} ${x.label?.en || ''}”`,
+        create: emptyHeroStat,
+        render: (x) => {
+          x.caption ||= { en: '' };
+          return h('div.inline-fields.stat-fields',
+            text(x, 'value', 'Number', { placeholder: 'e.g. P2' }),
+            text(x, 'unit', 'Unit (optional)', { placeholder: 'e.g. g' }),
+            loc(x, 'label', 'Label', { placeholder: 'e.g. Best regional finish' }),
+            loc(x, 'caption', 'Small caption (optional)', { placeholder: 'e.g. Twice: Team Engine and Team Gamma' }),
+            toggle(x, 'visible', 'Show'));
+        },
       })),
 
     section('Tool marquee',

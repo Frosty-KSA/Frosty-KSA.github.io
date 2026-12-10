@@ -124,6 +124,16 @@ export function validateContent(doc) {
     const gc = s.analytics?.goatcounterCode;
     if (gc && !/^[a-z0-9-]{2,63}$/.test(gc)) c.err('settings.analytics.goatcounterCode', 'GoatCounter code may only contain a–z, 0–9 and dashes.');
     if (s.seo?.ogImage) checkAsset(c, 'settings.seo.ogImage', s.seo.ogImage, doc.assets);
+    if (s.heroStats != null && !Array.isArray(s.heroStats)) c.err('settings.heroStats', 'Hero stats must be a list.');
+    else {
+      checkIds(c, s.heroStats || [], 'settings.heroStats');
+      (s.heroStats || []).forEach((x, i) => {
+        if (!isObj(x)) return;
+        checkLoc(c, `settings.heroStats[${i}].label`, x.label, { label: 'Stat label' });
+        checkLoc(c, `settings.heroStats[${i}].caption`, x.caption, { label: 'Stat caption' });
+        if (x.visible !== false && !String(x.value ?? '').trim()) c.warn(`settings.heroStats[${i}].value`, 'This stat has no number, so it is not shown.');
+      });
+    }
   }
   if (!Array.isArray(doc.categories)) c.err('categories', 'Categories must be a list.');
   else {

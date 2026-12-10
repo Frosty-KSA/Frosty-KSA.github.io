@@ -65,6 +65,9 @@
         },
         "value": "3",
         "unit": "",
+        "caption": {
+          "en": ""
+        },
         "visible": true
       },
       {
@@ -74,15 +77,21 @@
         },
         "value": "P2",
         "unit": "",
+        "caption": {
+          "en": "Twice: Team Engine and Team Gamma"
+        },
         "visible": true
       },
       {
         "id": "hs3",
         "label": {
-          "en": "Team Engine car"
+          "en": "Best national finish"
         },
-        "value": "50.8",
-        "unit": "g",
+        "value": "P7",
+        "unit": "",
+        "caption": {
+          "en": "Team Gamma, 2023–24"
+        },
         "visible": true
       }
     ],
@@ -1136,7 +1145,10 @@
       "event": {
         "en": "F1 in Schools / STEM Racing · Jeddah Regionals"
       },
-      "projectId": "p_k7m2q9ra"
+      "projectId": "p_k7m2q9ra",
+      "note": {
+        "en": "18th — Nationals"
+      }
     },
     {
       "id": "a_gamma",
@@ -1150,7 +1162,10 @@
       "event": {
         "en": "F1 in Schools / STEM Racing · Jeddah Regionals"
       },
-      "projectId": "p_g4x8n1tb"
+      "projectId": "p_g4x8n1tb",
+      "note": {
+        "en": "7th — Nationals"
+      }
     }
   ],
   "skills": [

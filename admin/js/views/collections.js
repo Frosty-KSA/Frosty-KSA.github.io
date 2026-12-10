@@ -27,8 +27,9 @@ const VIEWS = {
   awards: {
     title: 'Awards', key: 'awards', add: 'Add award', create: emptyAward,
     intro: 'Shown in the “podium finishes” section of the home page.',
-    summary: (a) => [h('span.mono.muted', a.date?.en || '—'), h('b', a.title?.en || '(untitled)'), badge(a)],
+    summary: (a) => [h('span.mono.muted', a.date?.en || '—'), h('b', a.title?.en || '(untitled)'), a.note?.en && h('span.muted', `+ ${a.note.en}`), badge(a)],
     fields: (a) => [statusControl(a), loc(a, 'title', 'Award / placement', { wide: true, placeholder: 'e.g. 2nd place' }), loc(a, 'event', 'Event'),
+      loc(a, 'note', 'Result shown alongside (optional)', { placeholder: 'e.g. 7th — Nationals', help: 'Use this for the national result next to a regional placement, so both always appear together.' }),
       loc(a, 'date', 'Date / season'), select(a, 'projectId', 'Project (optional)', projectOptions())],
   },
   certificates: {
