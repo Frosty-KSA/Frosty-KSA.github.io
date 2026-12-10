@@ -1,0 +1,141 @@
+# CLAUDE.md — Mohammed Hashem portfolio (Frosty-KSA.github.io)
+
+Read this first in every session. Update it after every completed stage, not only at the end.
+
+## Project in one paragraph
+Static portfolio for an engineering student aiming at F1 aerodynamics (F1 in Schools cars, CAD, CFD, competitions,
+personal projects). Hosted on GitHub Pages from `main`. **No build step**: files are served as they are. All content
+lives in `data/content.json` + `/assets`; the public site only renders it. A private GitHub-API-backed admin panel at
+`/admin` edits everything and publishes atomically to `main`. Built in 3 phases, each approved by the owner before
+the next starts.
+
+## Hard rules (owner's instructions — do not break)
+- Work on branch `dev`. **Never merge into or push to `main` without the owner's explicit approval.** `dev` is pushed to origin as backup.
+- Never invent projects, achievements, numbers or text. Missing content = clearly marked `[PLACEHOLDER: …]`.
+- Never recover/reuse the old site. Never commit `/references` (git-ignored; design inspiration only).
+- No orange anywhere in the colour scheme. Do not copy landonorris.com layout/branding/text/colours.
+- No external CDNs: every library lives in `/lib/<name>-<version>/` (pinned). Fonts are self-hosted in `/fonts`.
+- ES modules split by feature, **no file over ~400 lines**.
+- Relative paths everywhere (`./data/…`, `./assets/…`) so a custom domain works. Never delete/overwrite root files like `CNAME`.
+- Velo Racing is described in the past tense (team disbanded). The wind tunnel is a design in progress: never "built"/"tested".
+- Skills: never list programming languages or CNC machining as skills.
+- Do not say a feature works unless it was actually tested; after each test list exactly what was tested and the result.
+- Ask for confirmation before deleting anything in the UI. Every image needs alt text.
+
+## Design direction: A · "TELEMETRY" (final, chosen 2026-12-10)
+- Dark base carbon `#0A0B0D`, panels `#121419`/`#181B21`, text `#ECEEF1`, muted `#8B919B`.
+  Light theme: paper `#F2F3F5`, panel `#FFFFFF`, text `#0B0C0F`. Accent **Signal Magenta** `#FF2D78` (dark) / `#E0115F` (light).
+  Accent colours and fonts are editable in admin → Settings.
+- Type: **Archivo** variable (wdth 62–125, wght 100–900) — stacked headings use `font-stretch: 62%`, weight 900, uppercase;
+  **JetBrains Mono** for readouts/labels. Files: `fonts/archivo-5.3.1.woff2`, `fonts/jetbrains-mono-5.3.1.woff2`.
+- Signature details: telemetry traces behind the hero that draw away on scroll; split-letter hero name (outline line +
+  solid accent line); faint 64 px grid; tool marquee whose speed follows scroll velocity; fade-up reveals (A's own —
+  **not** C's wipe reveals); count-up readouts; "lap history" table rows that fill with accent on hover; fixed
+  "LAP 03/05" section counter; pill CTA + square icon buttons.
+- **Pinned "lap" of featured projects**: section pins and scroll moves cards horizontally. Must stay quick
+  (~55vh of scroll per card), with a clear progress bar + "02 / 05" counter + clickable sector ticks.
+- **Card glow (borrowed from C)**: radial accent glow that follows the pointer + accent outline on hover.
+  On touch (`hover: none`) the glow shows on tap or on the card nearest the screen centre while scrolling.
+- Cards: chamfered top-right corner (clip-path), sector badge, mono meta strip (category · period), title,
+  and the **full card description** from the project's own `cardText` field (never auto-generated).
+- **Reduced motion**: no pinning, no horizontal scroll, no traces animation/marquee/count-up; cards become a normal
+  vertical grid and everything is visible immediately.
+
+## Content structure — `data/content.json` (schemaVersion 1, covers all 3 phases)
+Every user-facing text is a **localized object** `{ "en": "…" }` (Arabic later = add `"ar"`, no migration).
+Stacked headings use `\n` between lines; the last line is drawn in the accent colour.
+```
+schemaVersion, updatedAt
+settings: name*, eyebrow*, tagline*, bio* (md), email, links[{id,kind,label*,url}], cv{asset,label*},
+          theme{defaultMode, accentDark, accentLight, fontHeading, fontBody, fontMono},
+          analytics{goatcounterCode}, seo{description*, ogImage, siteUrl}, heroStats[{id,label*,value,unit,visible}],
+          marquee[{id,text*}]
+home: sections[{id, type: hero|marquee|about|featured|timeline|awards|skills|certificates|contact|custom,
+                visible, title*, intro*, body* (custom only)}]           ← reorderable, custom sections addable
+strings: { key: {en} }   ← every UI label/button/nav text; registry with descriptions in js/shared/strings.js
+categories[{id, label*}]
+projects[{ id "p_xxxxxxxx" (permanent), slug, status published|draft|hidden, featured, template,
+           primaryCategory, categories[], title*, cardText*, period*, role*, team*, location*, statusNote*,
+           summary*, body* (md), results[{id,text*}], stats[{id,label*,value,unit}], tools[str],
+           hero{asset,alt*}, gallery[{id,asset,alt*,caption*,kind photo|cfd|screenshot}],
+           models[{id,asset,preview,alt*,title*}], documents[{id,asset,title*}],
+           videos[{id,provider youtube|vimeo,videoId,title*}],
+           comparisons[{id,before,after,labelBefore*,labelAfter*,caption*}]   (Phase 2)
+           charts[{id,asset,title*,x{label*,unit},series[{key,name*,unit,visible}]}] (Phase 2)
+           related[ids], links[{id,label*,url}] }]
+timeline[{id,status,period*,title*,org*,body*,projectId}]
+awards[{id,status,date*,title*,event*,projectId}]
+skills[{id,status,group*,items[{id,name*,note*}]}]
+certificates[{id,status,title*,issuer*,date*,asset}]
+assets{ "assets/…": {alt*, kind, width, height, bytes, keepOriginal, uploadedAt} }
+```
+(* = localized). Array order = display order. `data/version.json` = `{publishId, publishedAt}` written on every
+publish; the site fetches it with `?t=now` and then `content.json?v=<publishId>` (cache-busting).
+Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in site and admin; admin saves upgraded file.
+
+## File map
+```
+index.html projects.html project.html(?id=p_…) 404.html robots.txt _config.yml .gitignore
+css/        tokens.css base.css layout.css home.css cards.css project.css lightbox.css viewer.css
+js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js
+js/site/    boot.js data.js theme.js header.js motion.js lap.js glow.js home.js sections.js
+            projects-page.js project-page.js gallery.js lightbox.js stl-viewer.js
+data/       content.json version.json
+assets/     img/ models/ docs/ data/ cv/
+lib/     three-0.170.0/ marked-15.0.12/ dompurify-3.2.6/ sortablejs-1.15.6/
+fonts/      archivo-5.3.1.woff2 jetbrains-mono-5.3.1.woff2
+admin/      index.html css/ js/ (see below) js/workers/
+tests/      serve.mjs mock-github/ unit/ e2e/
+```
+Admin modules (`admin/js/`): `app.js` (boot/router), `config.js` (owner/repo/branch/apiBase), `auth.js`,
+`github-api.js` (errors classified), `base64.js`, `gitsha.js`, `store.js` (IndexedDB autosave), `state.js`,
+`publish.js`, `deploy-status.js`, `history.js`, `restore.js`, `upload.js`, `ui/*` (dom, toast, dialog, fields,
+reorder, md-editor), `views/*` (login, dashboard, projects, project-edit, project-media, collections, skills,
+sections, strings, settings, media, history), `workers/image.worker.js`.
+
+## How the admin panel works
+- Token: fine-grained PAT (this repo only; Contents R/W, Metadata R, Pages R) pasted once → `localStorage` only,
+  never committed. Logout clears it. 401/403/missing scope → exact message + link to README#token.
+  `/admin` has `noindex`, is disallowed in robots.txt, and shows only the login form without a valid token.
+- Working copy + pending files (blobs) autosaved to IndexedDB (`mh-admin` DB); restored on reopen.
+- Preview: `index.html?preview=1` etc. read the working copy + pending blobs straight from the same IndexedDB.
+- Publish (atomic, one commit): validate (block on errors) → GET ref; if head ≠ base SHA loaded at start →
+  conflict dialog (reload / download backup / cancel) → create blobs (binary as Base64) → verify each by
+  reading it back (byte-for-byte) → POST tree with `base_tree` = current tree (keeps CNAME etc.; deletions via
+  `sha:null`) → POST commit → PATCH ref (non-force). Failure keeps edits + Retry. Then poll Pages build status.
+- History: commits touching `data/content.json`. Restore = new commit whose `data/content.json` and `assets/**`
+  equal the old commit's (blob SHAs reused, newer assets removed), code untouched. Never force-push.
+- Uploads: size warn > 25 MB, block > 100 MB; EXIF/metadata stripped losslessly (JPEG APPn / PNG text+eXIf chunks)
+  in a worker; alt text required for images. Usage check before deleting files.
+- Repo is public: banner says drafts/hidden items are hidden on the site but readable in the repo.
+
+## Testing rules
+- Always test through a local HTTP server: `node tests/serve.mjs 8080` (binds 0.0.0.0, prints LAN URL). Never file://.
+  If something fails, check that first.
+- `node --test tests/unit` — pure logic tests. `node --test tests/e2e` — admin logic against the local mock GitHub
+  API (`tests/mock-github/server.mjs`), no network.
+- Visual checks: headless Chrome via puppeteer-core installed in the session scratchpad (not in repo), at
+  390/768/1440 px, both themes, reduced motion, console errors.
+- Real end-to-end only against **Frosty-KSA/portfolio-test**, token in git-ignored `.env`, never logged/committed.
+  Never commit test projects/files/commits to the real repo.
+
+## Progress checklist
+### Setup
+- [x] Step 1 questions answered (placements → awards; 3 car projects + Gamma jigs CAD project; publish → main; multi-category)
+- [x] Step 2 mockups A + C built, A chosen with C's card glow; /mockups deleted
+- [x] Step 3 CLAUDE.md created
+### Phase 1 (core)
+- [ ] Scaffolding, vendored libs, config files
+- [ ] Shared modules: schema, strings registry, validate, migrate, i18n, markdown + seed content.json + unit tests
+- [ ] Site design system + home (hero, marquee, about, pinned lap w/ glow, timeline, awards, skills, contact)
+- [ ] Projects list (filters) + project detail (gallery/lightbox, PDF, video, stats, tools, results) + STL viewer
+- [ ] Admin: auth, shell, CRUD + reorder for all collections, sections, site text, settings, uploads, editor, preview, autosave
+- [ ] Admin: atomic publish, Base64 + verify, conflict check, validation gate, errors/retry, deploy status
+- [ ] Admin: history + non-destructive restore
+- [ ] Phase 1 tests (unit, mock API, visual, Lighthouse) + report to owner
+### Phase 2 — before/after slider, smart CSV charts, templates, image quality options, ASCII→binary STL, unused-file cleanup
+### Phase 3 — print.html PDF export, GoatCounter, share stubs/OG/sitemap, repo size, README
+
+## Session log
+- 2026-12-10: Planning, mockups, direction A chosen. Owner wants full card descriptions (role, tools, all placements),
+  a separate editable `cardText` per project, and every piece of site text editable in admin.

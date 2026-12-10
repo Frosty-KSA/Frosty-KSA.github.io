@@ -1,0 +1,12 @@
+# GitHub Pages: files without front matter are copied as-is (no build step of ours).
+# Keep development-only files out of the published site.
+exclude:
+  - CLAUDE.md
+  - tests/
+  - references/
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - .env
+include:
+  - .well-known
