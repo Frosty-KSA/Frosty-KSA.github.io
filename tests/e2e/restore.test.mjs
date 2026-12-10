@@ -117,3 +117,41 @@ test('restore returns its publishId for the live check', async () => {
   assert.equal(JSON.parse(gh.fileAt('data/version.json')).publishId, rr.publishId);
   assert.match(rr.publishedAt, /^\d{4}-/);
 });
+
+test('share pages, sitemap, robots and OG block follow publish AND restore, in the same single commit', async () => {
+  gh?.close();
+  const page = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+  gh = await createMockGitHub({ files: { CNAME: 'example.com\n', 'index.html': page, 'robots.txt': 'User-agent: *\nDisallow: /admin/\n', 'data/content.json': seed, 'data/version.json': '{}' } });
+  const api = new GitHub({ token: gh.token, owner: gh.owner, repo: gh.repo, apiBase: gh.url });
+  const pub = JSON.parse(seed).projects.filter((p) => p.status === 'published');
+  const target = pub[0].id;
+  const before = gh.commitCount();
+  const v1 = await edit(api, (d) => { d.settings.seo.siteUrl = 'https://example.com/'; d.settings.seo.description = { en: 'Version one' }; });
+  assert.equal(gh.commitCount(), before + 1, 'still one commit per publish');
+  const stubs = gh.pathsAt().filter((p) => p.startsWith('p/'));
+  assert.equal(stubs.length, pub.length, 'one share page per published project');
+  assert.match(gh.fileAt(`p/${target}/index.html`).toString(), new RegExp(`url=\\.\\./\\.\\./project\\.html\\?id=${target}`));
+  assert.match(gh.fileAt('sitemap.xml').toString(), /<loc>https:\/\/example\.com\/projects\.html<\/loc>/);
+  assert.match(gh.fileAt('robots.txt').toString(), /Disallow: \/admin\/\n\nSitemap: https:\/\/example\.com\/sitemap\.xml\n$/);
+  assert.match(gh.fileAt('index.html').toString(), /og:description" content="Version one"/);
+  assert.equal(gh.fileAt('index.html').toString().length - page.length < 400, true, 'only the OG block changed size');
+
+  // hide a project → its share page is removed and it leaves the sitemap
+  await edit(api, (d) => { d.projects.find((p) => p.id === target).status = 'hidden'; d.settings.seo.description = { en: 'Version two' }; });
+  assert.equal(gh.fileAt(`p/${target}/index.html`), null, 'share page of a hidden project removed');
+  assert.doesNotMatch(gh.fileAt('sitemap.xml').toString(), new RegExp(target));
+
+  // unchanged generated files are not re-uploaded
+  const blobsBefore = gh.calls.filter((c) => c.method === 'POST' && c.path.endsWith('/git/blobs')).length;
+  await edit(api, () => {});
+  const blobs = gh.calls.filter((c) => c.method === 'POST' && c.path.endsWith('/git/blobs')).length - blobsBefore;
+  assert.equal(blobs, 2, 'only content.json + version.json uploaded when nothing generated changed');
+
+  // restore v1 → project's share page comes back, OG text back to version one
+  const s = await loadRepoState(api, 'main');
+  await restoreVersion({ api, branch: 'main', baseSha: s.headSha, targetSha: v1.commitSha });
+  assert.ok(gh.fileAt(`p/${target}/index.html`), 'share page back after restore');
+  assert.match(gh.fileAt('sitemap.xml').toString(), new RegExp(target));
+  assert.match(gh.fileAt('index.html').toString(), /og:description" content="Version one"/);
+  assert.equal(gh.fileAt('CNAME').toString(), 'example.com\n');
+});

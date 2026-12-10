@@ -4,7 +4,7 @@ import { h, icon } from '../shared/dom.js';
 import { t, loc, isPlaceholder } from '../shared/i18n.js';
 import { renderMarkdown } from '../shared/markdown.js';
 import { filterValid, validateProject } from '../shared/validate.js';
-import { isVisible, pageUrl } from './data.js';
+import { isVisible, pageUrl, PREVIEW } from './data.js';
 import { projectCard, categoryLabel, mediaBox, initGlow, projectUrl } from './cards.js';
 import { renderGallery } from './gallery.js';
 import { renderComparison } from './compare.js';
@@ -69,7 +69,8 @@ function body(doc, p) {
   const label = h('span', t('project.share'));
   const share = h('button.pill.pill--ghost.share', { type: 'button' }, icon('link'), label);
   share.onclick = async () => {
-    const url = new URL(`./project.html?id=${p.id}`, location.href).href;
+    // the share page (p/<id>/, written on publish) carries the link-preview tags and forwards to this page
+    const url = new URL(!PREVIEW && p.status === 'published' ? `./p/${p.id}/` : `./project.html?id=${p.id}`, location.href).href;
     try { await navigator.clipboard.writeText(url); label.textContent = t('project.copied'); }
     catch { prompt(t('project.share'), url); }
     setTimeout(() => { label.textContent = t('project.share'); }, 2200);

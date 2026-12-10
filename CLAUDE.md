@@ -79,7 +79,7 @@ Migrations: `js/shared/migrate.js` `MIGRATIONS[n]` upgrades n→n+1; runs in sit
 ```
 index.html projects.html project.html(?id=p_…) print.html 404.html robots.txt _config.yml favicon.svg .gitignore .gitattributes
 css/        base.css cards.css home.css project.css chart.css print.css
-js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js
+js/shared/  schema.js strings.js validate.js migrate.js i18n.js markdown.js dom.js asset-refs.js stl.js csv.js chart.js templates.js share.js
 js/site/    theme-init.js boot.js data.js header.js motion.js cards.js lap.js sections.js home.js projects-page.js
             project-page.js project-media.js gallery.js stl-viewer.js stl.worker.js notfound.js
 data/       content.json version.json
@@ -94,7 +94,7 @@ save state, Preview, Publish), `config.js` (owner/repo/branch/apiBase, overridab
 localStorage `mh-admin-token`, access check), `github-api.js`, `base64.js`, `repo.js`, `publish.js`, `publish-ui.js`,
 `restore.js` (history + restore), `deploy-status.js`, `store.js` (IndexedDB `mh-admin`), `state.js` (working copy, dirty,
 autosave, pending files), `upload.js` + `workers/upload.worker.js` + `media-tools.js` (EXIF strip, STL→binary, hash),
-`paths.js`, `ui/` (dialog, toast, fields, list-editor, md-editor, asset-picker),
+`generated.js` (share pages/sitemap/OG on publish+restore), `paths.js`, `ui/` (dialog, toast, fields, list-editor, md-editor, asset-picker),
 `views/` (login, dashboard, projects, project-edit, project-media, collections [timeline/awards/certificates/categories],
 skills, sections, strings, settings, media, history).
 
@@ -117,6 +117,8 @@ skills, sections, strings, settings, media, history).
 ## Implementation notes (things a future session must know)
 - `lib/three-0.170.0/OrbitControls.js` is patched: it imports `./three.module.min.js` instead of bare `three` (no import map,
   because the CSP forbids inline scripts). STL parsing is our own `js/shared/stl.js` (worker `js/site/stl.worker.js`), not STLLoader.
+- Never hand-edit between `<!-- og:auto -->` markers in index.html/projects.html, nor `p/`, `sitemap.xml` or the robots
+  `Sitemap:` line: publish rewrites them from Settings (site address, SEO description, link preview image).
 - Public pages have a CSP meta tag (`script-src 'self'`); no inline scripts. Theme is set pre-paint by `js/site/theme-init.js`.
   GoatCounter (Phase 3) must add its script/connect origins to the CSP of every page.
 - 404.html uses `<base href="/">` and root-absolute paths because GitHub Pages serves it at any depth.
@@ -185,7 +187,11 @@ skills, sections, strings, settings, media, history).
 - [x] print.html PDF export (`js/site/print-page.js` toolbar + `print-doc.js` builder, `css/print.css`): pick projects and
       sections (?ids=, ?sections=, ?auto=1), static chart/comparison/3D-link versions, A4 page breaks, real text.
       Links in the PDF use Settings → Site address. Buttons: project page, projects page, admin dashboard (preview).
-- [ ] Share stubs + OG + sitemap + copy link
+- [x] Share pages + OG + sitemap + copy link: `js/shared/share.js` (pure generators) + `admin/js/generated.js` (tree entries).
+      Every publish AND restore writes `p/<id>/index.html` per published project (OG tags, noindex, meta-refresh to
+      project.html), `sitemap.xml`, the `Sitemap:` line of robots.txt and the `<!-- og:auto -->` block (incl. canonical)
+      of index.html/projects.html — same single commit, unchanged files not re-uploaded, stale share pages removed.
+      Copy link copies `p/<id>/`; 404 page forwards a missing `p/<id>/` to the project.
 - [ ] GoatCounter
 - [ ] Repo size details
 - [ ] README

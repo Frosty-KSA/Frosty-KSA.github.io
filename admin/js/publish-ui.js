@@ -53,7 +53,7 @@ export async function openPublish() {
   if (go) await runPublish(message.value.trim() || 'Update content from admin panel');
 }
 
-const STAGES = [['validate', 'Checking content'], ['check', 'Checking nobody else changed the site'], ['upload', 'Uploading files'], ['content', 'Saving content'], ['commit', 'Publishing (one commit)']];
+const STAGES = [['validate', 'Checking content'], ['check', 'Checking nobody else changed the site'], ['upload', 'Uploading files'], ['content', 'Saving content'], ['share', 'Updating link previews and sitemap'], ['commit', 'Publishing (one commit)']];
 
 async function runPublish(message) {
   busy = true;

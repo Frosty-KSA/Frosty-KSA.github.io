@@ -67,7 +67,7 @@ test('publish = exactly one commit, keeps root files (CNAME), binaries identical
   for (const c of gh.calls.filter((x) => x.method === 'POST' && x.path.endsWith('/git/blobs'))) assert.equal(c.body.encoding, 'base64', 'every blob sent as base64');
   assert.equal(JSON.parse(gh.fileAt('data/content.json')).settings.tagline.en, 'Edited tagline');
   assert.equal(JSON.parse(gh.fileAt('data/version.json')).publishId, r.publishId);
-  assert.deepEqual([...new Set(stages)], ['validate', 'check', 'upload', 'content', 'commit', 'done']);
+  assert.deepEqual([...new Set(stages)], ['validate', 'check', 'upload', 'content', 'share', 'commit', 'done']);
 });
 
 test('conflict: branch changed elsewhere → refuses, writes nothing', async () => {

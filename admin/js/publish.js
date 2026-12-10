@@ -5,6 +5,7 @@ import { bytesToBase64, base64ToBytes, bytesEqual, gitBlobSha, textToBytes } fro
 import { GitHubError } from './github-api.js';
 import { validateContent } from '../../js/shared/validate.js';
 import { CONTENT_PATH, VERSION_PATH, serializeContent } from './repo.js';
+import { generatedEntries } from './generated.js';
 
 export class ConflictError extends Error {
   constructor(remoteSha, baseSha) {
@@ -73,6 +74,9 @@ export async function publish({ api, branch, baseSha, doc, files = [], deletePat
   }
   const uploading = new Set(files.map((f) => f.path));
   for (const p of deletePaths) if (!uploading.has(p)) tree.push({ path: p, mode: '100644', type: 'blob', sha: null });
+  // share pages, sitemap, robots Sitemap line, Open Graph blocks — generated from this content
+  onProgress({ stage: 'share' });
+  tree.push(...await generatedEntries(api, baseCommit.tree.sha, out, { verify }));
 
   // 3) one tree on top of the current tree, 4) one commit, 5) fast-forward the branch (never force)
   onProgress({ stage: 'commit' });

@@ -4,7 +4,8 @@
 import { CONTENT_PATH, VERSION_PATH } from './repo.js';
 import { ConflictError } from './publish.js';
 import { GitHubError } from './github-api.js';
-import { bytesToBase64, textToBytes } from './base64.js';
+import { bytesToBase64, textToBytes, base64ToBytes } from './base64.js';
+import { generatedEntries } from './generated.js';
 
 /** Commits that changed content.json (newest first): [{sha, message, date, author, url}] */
 export async function listContentHistory(api, branch, { perPage = 30, page = 1 } = {}) {
@@ -44,8 +45,11 @@ export async function restoreVersion({ api, branch, baseSha, targetSha, message 
   const version = JSON.stringify({ publishId, publishedAt }, null, 2) + '\n';
   const vblob = await api.createBlob(bytesToBase64(textToBytes(version)), 'base64');
   entries.push({ path: VERSION_PATH, mode: '100644', type: 'blob', sha: vblob.sha });
+  // share pages / sitemap / OG blocks must match the restored content
+  const restored = JSON.parse(new TextDecoder().decode(base64ToBytes(((await api.getBlob(then.get(CONTENT_PATH))).content || '').replace(/\s/g, ''))));
+  const gen = await generatedEntries(api, headCommit.tree.sha, restored);
 
-  const tree = await api.createTree(headCommit.tree.sha, entries);
+  const tree = await api.createTree(headCommit.tree.sha, [...entries, ...gen]);
   const commit = await api.createCommit(message || `Restore content from ${targetSha.slice(0, 7)}`, tree.sha, [head]);
   try {
     await api.updateBranch(branch, commit.sha);
