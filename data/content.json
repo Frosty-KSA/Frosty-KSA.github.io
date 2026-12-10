@@ -1,0 +1,1303 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10T08:31:56.824Z",
+  "settings": {
+    "name": {
+      "en": "Mohammed Hashem"
+    },
+    "eyebrow": {
+      "en": "Engineering student · F1 aerodynamics"
+    },
+    "tagline": {
+      "en": "Mechanical engineering student who loves anything aerodynamic."
+    },
+    "bio": {
+      "en": "I'm Mohammed Hashem, a mechanical engineering student with one goal: a career in Formula 1 aerodynamics. I spent three seasons of F1 in Schools leading the engineering side of my teams, designing cars in Fusion 360 and testing them with CFD and in wind tunnels. Now I'm working on my own projects, from a 3D-printed wind tunnel I'm designing to a morphing airfoil study, and I'm part of a CanSat Competition 2027 team. If it involves airflow or engineering, I want to understand how it works."
+    },
+    "email": "mh15092008@gmail.com",
+    "links": [
+      {
+        "id": "linkedin",
+        "kind": "linkedin",
+        "label": {
+          "en": "LinkedIn"
+        },
+        "url": "https://www.linkedin.com/in/mohammed-hashem-b79a24286/"
+      },
+      {
+        "id": "github",
+        "kind": "github",
+        "label": {
+          "en": "GitHub"
+        },
+        "url": "https://github.com/Frosty-KSA"
+      }
+    ],
+    "cv": {
+      "asset": "",
+      "label": {
+        "en": "CV"
+      }
+    },
+    "theme": {
+      "defaultMode": "system",
+      "accentDark": "#FF2D78",
+      "accentLight": "#C90D55",
+      "fontHeading": "Archivo",
+      "fontBody": "Archivo",
+      "fontMono": "JetBrains Mono"
+    },
+    "analytics": {
+      "goatcounterCode": ""
+    },
+    "seo": {
+      "description": {
+        "en": "Portfolio of Mohammed Hashem, an engineering student aiming for F1 aerodynamics: F1 in Schools cars, CAD, CFD and engineering projects."
+      },
+      "ogImage": "",
+      "siteUrl": "https://frosty-ksa.github.io/"
+    },
+    "heroStats": [
+      {
+        "id": "hs1",
+        "label": {
+          "en": "Seasons leading engineering"
+        },
+        "value": "3",
+        "unit": "",
+        "caption": {
+          "en": ""
+        },
+        "visible": true
+      },
+      {
+        "id": "hs2",
+        "label": {
+          "en": "Best regional finish"
+        },
+        "value": "P2",
+        "unit": "",
+        "caption": {
+          "en": "Twice: Team Engine and Team Gamma"
+        },
+        "visible": true
+      },
+      {
+        "id": "hs3",
+        "label": {
+          "en": "Best national finish"
+        },
+        "value": "P7",
+        "unit": "",
+        "caption": {
+          "en": "Team Gamma, 2023–24"
+        },
+        "visible": true
+      }
+    ],
+    "marquee": [
+      {
+        "id": "m1",
+        "text": {
+          "en": "Fusion 360"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "en": "XFLR5"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "en": "ANSYS Fluent"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "en": "ANSYS Discovery"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "en": "Onshape"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "en": "3D printing"
+        }
+      },
+      {
+        "id": "m7",
+        "text": {
+          "en": "PA6-CF"
+        }
+      },
+      {
+        "id": "m8",
+        "text": {
+          "en": "Blender"
+        }
+      }
+    ]
+  },
+  "home": {
+    "sections": [
+      {
+        "id": "hero",
+        "type": "hero",
+        "visible": true,
+        "title": {
+          "en": ""
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "marquee",
+        "type": "marquee",
+        "visible": true,
+        "title": {
+          "en": ""
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "about",
+        "type": "about",
+        "visible": true,
+        "title": {
+          "en": "ABOUT\nTHE ENGINEER"
+        },
+        "intro": {
+          "en": "Led the engineering side of three F1 in Schools / STEM Racing teams (2023 to 2025). Currently Mechanical Design & Structures Engineer on the DRAGSAT CanSat 2027 team."
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "featured",
+        "type": "featured",
+        "visible": true,
+        "title": {
+          "en": "SELECTED\nWORK"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "timeline",
+        "type": "timeline",
+        "visible": true,
+        "title": {
+          "en": "LAP\nHISTORY"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "awards",
+        "type": "awards",
+        "visible": true,
+        "title": {
+          "en": "PODIUM\nFINISHES"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "skills",
+        "type": "skills",
+        "visible": true,
+        "title": {
+          "en": "TOOL\nKIT"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "certificates",
+        "type": "certificates",
+        "visible": true,
+        "title": {
+          "en": "CERTIFI-\nCATES"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      },
+      {
+        "id": "contact",
+        "type": "contact",
+        "visible": true,
+        "title": {
+          "en": "GET IN\nTOUCH"
+        },
+        "intro": {
+          "en": ""
+        },
+        "body": {
+          "en": ""
+        }
+      }
+    ]
+  },
+  "strings": {
+    "nav.home": {
+      "en": "Home"
+    },
+    "nav.projects": {
+      "en": "Projects"
+    },
+    "nav.about": {
+      "en": "About"
+    },
+    "nav.experience": {
+      "en": "Experience"
+    },
+    "nav.contact": {
+      "en": "Contact"
+    },
+    "nav.menu": {
+      "en": "Open menu"
+    },
+    "nav.close": {
+      "en": "Close menu"
+    },
+    "header.cta": {
+      "en": "Contact"
+    },
+    "theme.toggle": {
+      "en": "Switch light / dark theme"
+    },
+    "skip": {
+      "en": "Skip to content"
+    },
+    "hero.scroll": {
+      "en": "Scroll"
+    },
+    "lap.counter": {
+      "en": "Section"
+    },
+    "lap.progress": {
+      "en": "Project {n} / {total}"
+    },
+    "lap.skip": {
+      "en": "Skip past projects"
+    },
+    "lap.allProjects": {
+      "en": "All projects"
+    },
+    "card.view": {
+      "en": "View project"
+    },
+    "projects.heading": {
+      "en": "ALL\nPROJECTS"
+    },
+    "projects.intro": {
+      "en": ""
+    },
+    "projects.filterLabel": {
+      "en": "Filter by category"
+    },
+    "projects.filterAll": {
+      "en": "All"
+    },
+    "projects.empty": {
+      "en": "No projects in this category yet."
+    },
+    "project.back": {
+      "en": "All projects"
+    },
+    "project.role": {
+      "en": "Role"
+    },
+    "project.team": {
+      "en": "Team"
+    },
+    "project.period": {
+      "en": "Period"
+    },
+    "project.location": {
+      "en": "Location"
+    },
+    "project.results": {
+      "en": "Results"
+    },
+    "project.stats": {
+      "en": "Key figures"
+    },
+    "project.tools": {
+      "en": "Tools used"
+    },
+    "project.gallery": {
+      "en": "Gallery"
+    },
+    "project.models": {
+      "en": "3D model"
+    },
+    "project.view3d": {
+      "en": "View 3D"
+    },
+    "project.loading3d": {
+      "en": "Loading 3D model… {p}%"
+    },
+    "project.error3d": {
+      "en": "The 3D model could not be loaded."
+    },
+    "project.wireframe": {
+      "en": "Wireframe"
+    },
+    "project.resetView": {
+      "en": "Reset view"
+    },
+    "project.hint3d": {
+      "en": "Drag to rotate · pinch or scroll to zoom"
+    },
+    "project.documents": {
+      "en": "Documents"
+    },
+    "project.openPdf": {
+      "en": "Open PDF in a new tab"
+    },
+    "project.videos": {
+      "en": "Video"
+    },
+    "project.related": {
+      "en": "Related projects"
+    },
+    "project.links": {
+      "en": "Links"
+    },
+    "project.share": {
+      "en": "Copy link"
+    },
+    "project.copied": {
+      "en": "Link copied"
+    },
+    "project.notFound": {
+      "en": "This project could not be found."
+    },
+    "media.placeholder": {
+      "en": "Image coming soon"
+    },
+    "lightbox.close": {
+      "en": "Close"
+    },
+    "lightbox.prev": {
+      "en": "Previous image"
+    },
+    "lightbox.next": {
+      "en": "Next image"
+    },
+    "lightbox.count": {
+      "en": "{n} / {total}"
+    },
+    "contact.email": {
+      "en": "Email"
+    },
+    "contact.cv": {
+      "en": "CV"
+    },
+    "contact.cvDownload": {
+      "en": "Download CV"
+    },
+    "contact.cvMissing": {
+      "en": "CV coming soon"
+    },
+    "footer.copy": {
+      "en": "© {year} {name}"
+    },
+    "footer.top": {
+      "en": "Back to top"
+    },
+    "error.load": {
+      "en": "The content could not be loaded. Please refresh the page."
+    },
+    "notFound.heading": {
+      "en": "OFF\nTRACK"
+    },
+    "notFound.text": {
+      "en": "This page does not exist."
+    },
+    "notFound.home": {
+      "en": "Back to home"
+    },
+    "preview.banner": {
+      "en": "Preview — unpublished changes"
+    }
+  },
+  "categories": [
+    {
+      "id": "f1",
+      "label": {
+        "en": "F1 in Schools"
+      }
+    },
+    {
+      "id": "cfd",
+      "label": {
+        "en": "CFD"
+      }
+    },
+    {
+      "id": "cad",
+      "label": {
+        "en": "CAD"
+      }
+    },
+    {
+      "id": "competitions",
+      "label": {
+        "en": "Competitions"
+      }
+    },
+    {
+      "id": "personal",
+      "label": {
+        "en": "Personal"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "status": "published",
+      "featured": true,
+      "template": "f1car",
+      "categories": [
+        "f1",
+        "cfd"
+      ],
+      "cardText": {
+        "en": "Head & Design Engineer. Fusion 360 + Autodesk CFD, 4 iterations, 50.8 g final car. 2nd Jeddah Regionals, 18th Nationals."
+      },
+      "period": {
+        "en": "2023"
+      },
+      "role": {
+        "en": "Head and Design Engineer"
+      },
+      "team": {
+        "en": "Team Engine"
+      },
+      "location": {
+        "en": "Jeddah"
+      },
+      "statusNote": {
+        "en": ""
+      },
+      "summary": {
+        "en": "My first F1 in Schools / STEM Racing season, in Jeddah, where I was Head and Design Engineer."
+      },
+      "body": {
+        "en": "## Design and analysis\nThe car was designed in Fusion 360 and analysed with Autodesk CFD. It went through 4 design iterations, and the final car weighed 50.8 g.\n\n[PLACEHOLDER: add more detail about this season, e.g. what changed between iterations]"
+      },
+      "results": [
+        {
+          "id": "r1",
+          "text": {
+            "en": "2nd — Jeddah Regionals"
+          }
+        },
+        {
+          "id": "r2",
+          "text": {
+            "en": "18th — Nationals"
+          }
+        }
+      ],
+      "stats": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "Design iterations"
+          },
+          "value": "4",
+          "unit": ""
+        },
+        {
+          "id": "s2",
+          "label": {
+            "en": "Final car mass"
+          },
+          "value": "50.8",
+          "unit": "g"
+        }
+      ],
+      "tools": [
+        "Fusion 360",
+        "Autodesk CFD"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_k7m2q9ra",
+      "slug": "team-engine",
+      "primaryCategory": "f1",
+      "title": {
+        "en": "Team Engine"
+      }
+    },
+    {
+      "status": "published",
+      "featured": true,
+      "template": "f1car",
+      "categories": [
+        "f1",
+        "cfd"
+      ],
+      "cardText": {
+        "en": "Head Engineer. NACA 4414-based wing, XFLR5 + ANSYS analysis, GUNT HM 170 wind tunnel testing, 55 g SLA resin car. 2nd Jeddah Regionals, 7th Nationals."
+      },
+      "period": {
+        "en": "2023–24"
+      },
+      "role": {
+        "en": "Head Engineer"
+      },
+      "team": {
+        "en": "Team Gamma"
+      },
+      "location": {
+        "en": "Jeddah"
+      },
+      "statusNote": {
+        "en": ""
+      },
+      "summary": {
+        "en": "My second F1 in Schools / STEM Racing season, in Jeddah, as Head Engineer."
+      },
+      "body": {
+        "en": "## Aerodynamics\nThe wing design was based on the NACA 4414 airfoil. I analysed it in XFLR5 and ANSYS and tested in a GUNT HM 170 wind tunnel.\n\n## Manufacturing\nWe tested FDM, SLA and SLS printing and chose SLA resin: the SLS parts shed powder and wore at the wheels and axles. The car weighed 55 g.\n\n## Jigs and fixtures\nI also designed the team's jigs and fixtures. They have their own project page (see related projects).\n\n[PLACEHOLDER: add more detail about this season]"
+      },
+      "results": [
+        {
+          "id": "r1",
+          "text": {
+            "en": "2nd — Jeddah Regionals"
+          }
+        },
+        {
+          "id": "r2",
+          "text": {
+            "en": "7th — Nationals"
+          }
+        }
+      ],
+      "stats": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "Car mass"
+          },
+          "value": "55",
+          "unit": "g"
+        },
+        {
+          "id": "s2",
+          "label": {
+            "en": "Print processes tested"
+          },
+          "value": "3",
+          "unit": ""
+        }
+      ],
+      "tools": [
+        "XFLR5",
+        "ANSYS",
+        "GUNT HM 170 wind tunnel",
+        "SLA 3D printing"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [
+        "p_j5f2w7hc"
+      ],
+      "links": [],
+      "id": "p_g4x8n1tb",
+      "slug": "team-gamma",
+      "primaryCategory": "f1",
+      "title": {
+        "en": "Team Gamma"
+      }
+    },
+    {
+      "status": "published",
+      "featured": true,
+      "template": "f1car",
+      "categories": [
+        "f1",
+        "cfd"
+      ],
+      "cardText": {
+        "en": "Head of Engineering. Catamaran chassis on the SD7032 airfoil, printed in PA6-CF. Ansys Discovery, XFLR5 and Fusion 360, 50% scale KSU wind tunnel testing and TiO2 flow visualization. 4th at Regionals."
+      },
+      "period": {
+        "en": "2025"
+      },
+      "role": {
+        "en": "Head of Engineering"
+      },
+      "team": {
+        "en": "Velo Racing"
+      },
+      "location": {
+        "en": "Riyadh"
+      },
+      "statusNote": {
+        "en": ""
+      },
+      "summary": {
+        "en": "My third F1 in Schools / STEM Racing season, in Riyadh, as Head of Engineering. The team has since disbanded."
+      },
+      "body": {
+        "en": "## Concept\nThe car used a catamaran chassis concept based on the SD7032 airfoil. It was printed in PA6-CF (carbon-fibre nylon) on a Bambu Lab X1 Carbon.\n\n## Analysis and testing\nWe analysed the design in Ansys Discovery, XFLR5 and Fusion 360, tested a 50% scale model in the KSU wind tunnel, and used TiO2 flow visualization.\n\n[PLACEHOLDER: add more detail about this season]"
+      },
+      "results": [
+        {
+          "id": "r1",
+          "text": {
+            "en": "4th — Regionals"
+          }
+        }
+      ],
+      "stats": [
+        {
+          "id": "s1",
+          "label": {
+            "en": "Wind tunnel model scale"
+          },
+          "value": "50",
+          "unit": "%"
+        }
+      ],
+      "tools": [
+        "Ansys Discovery",
+        "XFLR5",
+        "Fusion 360",
+        "Bambu Lab X1 Carbon",
+        "PA6-CF"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_v3c6r8ld",
+      "slug": "velo-racing",
+      "primaryCategory": "f1",
+      "title": {
+        "en": "Velo Racing"
+      }
+    },
+    {
+      "status": "published",
+      "featured": true,
+      "template": "cfd",
+      "categories": [
+        "cfd",
+        "personal"
+      ],
+      "cardText": {
+        "en": "Personal research project. A continuous-surface morphing airfoil whose whole shell changes shape for takeoff, cruise and landing, compared against a conventional flapped airfoil with the Cessna 172 as reference. XFLR5, Fusion 360, ANSYS Fluent and Discovery."
+      },
+      "period": {
+        "en": "[PLACEHOLDER: years]"
+      },
+      "role": {
+        "en": "Personal research project"
+      },
+      "team": {
+        "en": ""
+      },
+      "location": {
+        "en": ""
+      },
+      "statusNote": {
+        "en": ""
+      },
+      "summary": {
+        "en": "A continuous-surface morphing airfoil: a wing whose whole outer shell changes shape continuously, instead of using discrete flaps."
+      },
+      "body": {
+        "en": "## Idea\nThe shell moves between three states: a lift-focused shape for takeoff, a balanced shape for cruise and a drag-focused shape for landing.\n\n## Study\nThe study compares ShellMorph against a conventional airfoil with a deployable flap across the same three flight phases, using the Cessna 172 as a reference for chord length and phase speeds.\n\n[PLACEHOLDER: add results when available]"
+      },
+      "results": [],
+      "stats": [],
+      "tools": [
+        "XFLR5",
+        "Fusion 360",
+        "ANSYS Fluent",
+        "ANSYS Discovery"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_s8m3o6ph",
+      "slug": "shellmorph",
+      "primaryCategory": "cfd",
+      "title": {
+        "en": "ShellMorph"
+      }
+    },
+    {
+      "status": "published",
+      "featured": false,
+      "template": "cad",
+      "categories": [
+        "cad",
+        "f1"
+      ],
+      "cardText": {
+        "en": "Jigs and fixtures I designed for Team Gamma: a car-stabilizing jig and a universal tool-holder jig for the CNC, a rear-wing slide alignment system, a wind tunnel mounting jig and a multi-part tether line guide."
+      },
+      "period": {
+        "en": "2023–24"
+      },
+      "role": {
+        "en": "Designer"
+      },
+      "team": {
+        "en": "Team Gamma"
+      },
+      "location": {
+        "en": "Jeddah"
+      },
+      "statusNote": {
+        "en": ""
+      },
+      "summary": {
+        "en": "The jigs and fixtures I designed for Team Gamma's F1 in Schools season."
+      },
+      "body": {
+        "en": "## What I designed\n- A car-stabilizing jig and a universal tool-holder jig for the CNC\n- A rear-wing slide alignment system\n- A wind tunnel mounting jig\n- A multi-part tether line guide\n\n[PLACEHOLDER: add details and photos]"
+      },
+      "results": [],
+      "stats": [],
+      "tools": [],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [
+        "p_g4x8n1tb"
+      ],
+      "links": [],
+      "id": "p_j5f2w7hc",
+      "slug": "team-gamma-jigs-and-fixtures",
+      "primaryCategory": "cad",
+      "title": {
+        "en": "Team Gamma Jigs & Fixtures"
+      }
+    },
+    {
+      "status": "published",
+      "featured": false,
+      "template": "cad",
+      "categories": [
+        "personal",
+        "cad"
+      ],
+      "cardText": {
+        "en": "Personal project, design in progress. Suction-type subsonic tunnel with a bell mouth inlet, 5th-order polynomial contraction cone, honeycomb flow conditioning, settling chamber and a NACA 0012 hollow sting. Planned Arduino and ESP32 data acquisition feeding a Python app."
+      },
+      "period": {
+        "en": "[PLACEHOLDER: years]"
+      },
+      "role": {
+        "en": "Personal project"
+      },
+      "team": {
+        "en": ""
+      },
+      "location": {
+        "en": ""
+      },
+      "statusNote": {
+        "en": "Design in progress — not built yet"
+      },
+      "summary": {
+        "en": "A 3D-printed subsonic wind tunnel I am designing. It is a design in progress and has not been built yet."
+      },
+      "body": {
+        "en": "## Layout\nA suction configuration with a bell mouth inlet, a 5th-order polynomial contraction cone, honeycomb flow conditioning and a settling chamber. A NACA 0012-profiled hollow sting is meant to reduce drag interference.\n\n## Planned instrumentation\nLoad cells, a pitot tube and pressure taps, with an Arduino data acquisition system and ESP32 wireless modules feeding a Python app. The design is modular: each sensor unit is independent."
+      },
+      "results": [],
+      "stats": [],
+      "tools": [],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_w9t4u2ns",
+      "slug": "subsonic-wind-tunnel",
+      "primaryCategory": "personal",
+      "title": {
+        "en": "3D-Printed Subsonic Wind Tunnel"
+      }
+    },
+    {
+      "status": "published",
+      "featured": false,
+      "template": "competition",
+      "categories": [
+        "competitions",
+        "cad"
+      ],
+      "cardText": {
+        "en": "Mechanical Design & Structures Engineer on the Mechanical Systems & Mechanisms team, one of 4 students selected from the whole university. Currently modelling the CanSat container in Onshape."
+      },
+      "period": {
+        "en": "Current"
+      },
+      "role": {
+        "en": "Mechanical Design & Structures Engineer"
+      },
+      "team": {
+        "en": "DRAGSAT — Mechanical Systems & Mechanisms team"
+      },
+      "location": {
+        "en": ""
+      },
+      "statusNote": {
+        "en": "Ongoing"
+      },
+      "summary": {
+        "en": "I am a Mechanical Design & Structures Engineer on the DRAGSAT team for the CanSat Competition 2027."
+      },
+      "body": {
+        "en": "I am on the Mechanical Systems & Mechanisms team, one of 4 students selected from the whole university ([PLACEHOLDER: university name]). I am currently modelling the CanSat container in Onshape."
+      },
+      "results": [],
+      "stats": [],
+      "tools": [
+        "Onshape"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_d2r7s5aq",
+      "slug": "dragsat-cansat-2027",
+      "primaryCategory": "competitions",
+      "title": {
+        "en": "DRAGSAT — CanSat Competition 2027"
+      }
+    },
+    {
+      "status": "published",
+      "featured": false,
+      "template": "cad",
+      "categories": [
+        "cad"
+      ],
+      "cardText": {
+        "en": "Concept proposed for my college research club's end-of-year project: rotors inside rings with ramp-shaped vanes, with a Fusion 360 mock-up."
+      },
+      "period": {
+        "en": "[PLACEHOLDER: year]"
+      },
+      "role": {
+        "en": "Concept"
+      },
+      "team": {
+        "en": ""
+      },
+      "location": {
+        "en": ""
+      },
+      "statusNote": {
+        "en": "Concept"
+      },
+      "summary": {
+        "en": "A ducted-fan quadcopter concept I proposed for my college research club's end-of-year project."
+      },
+      "body": {
+        "en": "The rotors sit inside rings with ramp-shaped vanes. I made a mock-up in Fusion 360.\n\n[PLACEHOLDER: add details]"
+      },
+      "results": [],
+      "stats": [],
+      "tools": [
+        "Fusion 360"
+      ],
+      "hero": {
+        "asset": "",
+        "alt": {
+          "en": ""
+        }
+      },
+      "gallery": [],
+      "models": [],
+      "documents": [],
+      "videos": [],
+      "comparisons": [],
+      "charts": [],
+      "related": [],
+      "links": [],
+      "id": "p_q6d1f4ye",
+      "slug": "ducted-fan-quadcopter",
+      "primaryCategory": "cad",
+      "title": {
+        "en": "Ducted-Fan Quadcopter Drone"
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "id": "t_engine",
+      "status": "published",
+      "period": {
+        "en": "2023"
+      },
+      "title": {
+        "en": "Team Engine"
+      },
+      "org": {
+        "en": "F1 in Schools / STEM Racing · Jeddah"
+      },
+      "body": {
+        "en": "Head and Design Engineer. 2nd at Jeddah Regionals, 18th at Nationals."
+      },
+      "projectId": "p_k7m2q9ra"
+    },
+    {
+      "id": "t_gamma",
+      "status": "published",
+      "period": {
+        "en": "2023–24"
+      },
+      "title": {
+        "en": "Team Gamma"
+      },
+      "org": {
+        "en": "F1 in Schools / STEM Racing · Jeddah"
+      },
+      "body": {
+        "en": "Head Engineer. 2nd at Jeddah Regionals, 7th at Nationals."
+      },
+      "projectId": "p_g4x8n1tb"
+    },
+    {
+      "id": "t_velo",
+      "status": "published",
+      "period": {
+        "en": "2025"
+      },
+      "title": {
+        "en": "Velo Racing"
+      },
+      "org": {
+        "en": "F1 in Schools / STEM Racing · Riyadh"
+      },
+      "body": {
+        "en": "Head of Engineering. 4th at Regionals."
+      },
+      "projectId": "p_v3c6r8ld"
+    },
+    {
+      "id": "t_dragsat",
+      "status": "published",
+      "period": {
+        "en": "Now"
+      },
+      "title": {
+        "en": "DRAGSAT · CanSat 2027"
+      },
+      "org": {
+        "en": "Mechanical Systems & Mechanisms team"
+      },
+      "body": {
+        "en": "Mechanical Design & Structures Engineer."
+      },
+      "projectId": "p_d2r7s5aq"
+    },
+    {
+      "id": "t_edu",
+      "status": "published",
+      "period": {
+        "en": "[PLACEHOLDER: years]"
+      },
+      "title": {
+        "en": "[PLACEHOLDER: degree / programme]"
+      },
+      "org": {
+        "en": "[PLACEHOLDER: university]"
+      },
+      "body": {
+        "en": ""
+      },
+      "projectId": ""
+    }
+  ],
+  "awards": [
+    {
+      "id": "a_engine",
+      "status": "published",
+      "date": {
+        "en": "2023"
+      },
+      "title": {
+        "en": "2nd place — Team Engine"
+      },
+      "event": {
+        "en": "F1 in Schools / STEM Racing · Jeddah Regionals"
+      },
+      "projectId": "p_k7m2q9ra",
+      "note": {
+        "en": "18th — Nationals"
+      }
+    },
+    {
+      "id": "a_gamma",
+      "status": "published",
+      "date": {
+        "en": "2023–24"
+      },
+      "title": {
+        "en": "2nd place — Team Gamma"
+      },
+      "event": {
+        "en": "F1 in Schools / STEM Racing · Jeddah Regionals"
+      },
+      "projectId": "p_g4x8n1tb",
+      "note": {
+        "en": "7th — Nationals"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "s_cad",
+      "status": "published",
+      "group": {
+        "en": "CAD & design"
+      },
+      "items": [
+        {
+          "id": "fusion",
+          "name": {
+            "en": "Fusion 360"
+          },
+          "note": {
+            "en": "Two LinkedIn Learning certificates"
+          }
+        },
+        {
+          "id": "onshape",
+          "name": {
+            "en": "Onshape"
+          },
+          "note": {
+            "en": ""
+          }
+        },
+        {
+          "id": "blender",
+          "name": {
+            "en": "Blender"
+          },
+          "note": {
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_aero",
+      "status": "published",
+      "group": {
+        "en": "Aerodynamics & simulation"
+      },
+      "items": [
+        {
+          "id": "xflr5",
+          "name": {
+            "en": "XFLR5"
+          },
+          "note": {
+            "en": ""
+          }
+        },
+        {
+          "id": "fluent",
+          "name": {
+            "en": "ANSYS Fluent"
+          },
+          "note": {
+            "en": ""
+          }
+        },
+        {
+          "id": "discovery",
+          "name": {
+            "en": "ANSYS Discovery"
+          },
+          "note": {
+            "en": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "s_mfg",
+      "status": "published",
+      "group": {
+        "en": "Manufacturing & materials"
+      },
+      "items": [
+        {
+          "id": "printing",
+          "name": {
+            "en": "3D printing"
+          },
+          "note": {
+            "en": ""
+          }
+        },
+        {
+          "id": "composites",
+          "name": {
+            "en": "Composite materials"
+          },
+          "note": {
+            "en": "PA6-CF"
+          }
+        }
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c_fusion1",
+      "status": "published",
+      "title": {
+        "en": "[PLACEHOLDER: Fusion 360 certificate 1 — title]"
+      },
+      "issuer": {
+        "en": "LinkedIn Learning"
+      },
+      "date": {
+        "en": "[PLACEHOLDER: date]"
+      },
+      "asset": ""
+    },
+    {
+      "id": "c_fusion2",
+      "status": "published",
+      "title": {
+        "en": "[PLACEHOLDER: Fusion 360 certificate 2 — title]"
+      },
+      "issuer": {
+        "en": "LinkedIn Learning"
+      },
+      "date": {
+        "en": "[PLACEHOLDER: date]"
+      },
+      "asset": ""
+    }
+  ],
+  "assets": {}
+}
