@@ -1,0 +1,48 @@
+/* ===== Project cards: chamfered corner, accent outline + pointer-following glow (from direction C) ===== */
+.card {
+  --notch: 34px; --mx: 50%; --my: 50%;
+  position: relative; display: block; padding: 1px; text-decoration: none; color: inherit; isolation: isolate;
+  background: var(--line);
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  transition: transform .5s var(--ease), background .3s;
+}
+.card__in {
+  position: relative; height: 100%; display: flex; flex-direction: column; background: var(--panel); padding: 14px 14px 22px;
+  clip-path: polygon(0 0, calc(100% - var(--notch) + .42px) 0, 100% calc(var(--notch) - .42px), 100% 100%, 0 100%);
+  overflow: hidden;
+}
+/* soft glow that follows the pointer (or sits in the middle on touch) */
+.card__in::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 8%, transparent) 45%, transparent 72%);
+}
+.card__in > * { position: relative; z-index: 1; }
+.card:is(:hover, :focus-visible, .is-active) {
+  transform: translateY(-6px);
+  background: radial-gradient(320px circle at var(--mx) var(--my), var(--accent), color-mix(in srgb, var(--accent) 55%, var(--line)) 75%);
+}
+.card:is(:hover, :focus-visible, .is-active) .card__in::before { opacity: 1; }
+.card:focus-visible { outline: none; }
+
+.card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.card:is(:hover, .is-active) .card__media img { transform: scale(1.04); }
+.media-ph { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 12px; color: var(--muted);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, var(--line) 10px 11px), var(--bg); }
+
+.card__meta { margin-top: 16px; color: var(--muted); font-size: 11px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.card__s { background: var(--accent); color: var(--accent-ink); padding: 2px 6px; font-weight: 700; }
+.card__t { font-family: var(--font-heading), sans-serif; font-size: clamp(30px, 3.4vw, 48px); font-weight: 900; font-stretch: 62%;
+  text-transform: uppercase; line-height: .95; margin-top: 10px; overflow-wrap: anywhere; }
+.card__d { color: var(--muted); margin-top: 10px; font-size: 15px; line-height: 1.55; }
+.card__go { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.card__go .icon { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.card:is(:hover, .is-active) .card__go { color: var(--accent); }
+.card:is(:hover, .is-active) .card__go .icon { transform: translateX(5px); }
+
+/* Card grid (projects page, related, reduced-motion home) */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card:is(:hover, :focus-visible, .is-active) { transform: none; }
+}

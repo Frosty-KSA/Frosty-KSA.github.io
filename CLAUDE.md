@@ -24,7 +24,7 @@ the next starts.
 
 ## Design direction: A · "TELEMETRY" (final, chosen 2026-12-10)
 - Dark base carbon `#0A0B0D`, panels `#121419`/`#181B21`, text `#ECEEF1`, muted `#8B919B`.
-  Light theme: paper `#F2F3F5`, panel `#FFFFFF`, text `#0B0C0F`. Accent **Signal Magenta** `#FF2D78` (dark) / `#E0115F` (light).
+  Light theme: paper `#F2F3F5`, panel `#FFFFFF`, text `#0B0C0F`. Accent **Signal Magenta** `#FF2D78` (dark) / `#C90D55` (light).
   Accent colours and fonts are editable in admin → Settings.
 - Type: **Archivo** variable (wdth 62–125, wght 100–900) — stacked headings use `font-stretch: 62%`, weight 900, uppercase;
   **JetBrains Mono** for readouts/labels. Files: `fonts/archivo-5.3.1.woff2`, `fonts/jetbrains-mono-5.3.1.woff2`.

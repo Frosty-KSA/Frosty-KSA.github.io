@@ -14,8 +14,11 @@ export const TEMPLATES = ['blank', 'f1car', 'cfd', 'cad', 'competition', 'person
 // Fonts bundled in /fonts. Admin offers only these, so the site never needs an external font service.
 export const FONTS = {
   'Archivo': { file: 'archivo-5.3.1.woff2', weight: '100 900', stretch: '62% 125%' },
+  'Inter Tight': { file: 'inter-tight-5.3.1.woff2', weight: '100 900' },
+  'Unbounded': { file: 'unbounded-5.3.1.woff2', weight: '200 900' },
   'JetBrains Mono': { file: 'jetbrains-mono-5.3.1.woff2', weight: '100 800' },
 };
+// Arabic-capable fonts can be added here later (e.g. IBM Plex Sans Arabic) without touching content.
 
 export const ID_PATTERNS = {
   project: /^p_[a-z0-9]{8}$/,

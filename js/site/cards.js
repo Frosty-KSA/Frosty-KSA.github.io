@@ -1,0 +1,84 @@
+// Project cards + the pointer/touch glow (borrowed from direction C).
+import { h, icon } from '../shared/dom.js';
+import { t, loc } from '../shared/i18n.js';
+import { assetUrl, pageUrl } from './data.js';
+import { onScrollFrame } from './motion.js';
+
+export function categoryLabel(doc, id) {
+  return loc(doc.categories?.find((c) => c.id === id)?.label) || '';
+}
+
+export function projectUrl(p) {
+  return pageUrl(`./project.html?id=${encodeURIComponent(p.id)}`);
+}
+
+/** Media box: the image if there is one, otherwise a clearly marked placeholder. */
+export function mediaBox(asset, alt, { cls = 'card__media', eager = false, sizes } = {}) {
+  return h(`div.${cls}`, asset
+    ? h('img', { src: assetUrl(asset), alt: loc(alt), loading: eager ? 'eager' : 'lazy', decoding: 'async', sizes })
+    : h('div.media-ph.mono', { role: 'img', 'aria-label': t('media.placeholder') }, t('media.placeholder')));
+}
+
+export function projectCard(doc, p, index) {
+  const status = p.status !== 'published' ? h('span.badge.badge--draft', p.status) : null;
+  return h('a.card', { href: projectUrl(p), dataset: { id: p.id } },
+    h('div.card__in',
+      mediaBox(p.hero?.asset, p.hero?.alt),
+      h('div.card__meta.mono',
+        index != null && h('span.card__s', `S${index + 1}`),
+        h('span', [categoryLabel(doc, p.primaryCategory), loc(p.period)].filter(Boolean).join(' · ')),
+        loc(p.statusNote) && h('span', `· ${loc(p.statusNote)}`),
+        status),
+      h('h3.card__t', loc(p.title)),
+      loc(p.cardText) && h('p.card__d', loc(p.cardText)),
+      h('span.card__go.mono', t('card.view'), icon('arrow')),
+    ));
+}
+
+const canHover = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/**
+ * Glow behaviour for all cards under `root`:
+ * - mouse: the glow follows the pointer;
+ * - touch: the glow shows on tap, and on the card closest to the centre of the screen while scrolling.
+ *   `axis` = 'x' for the horizontal pinned track, 'y' for normal grids.
+ */
+export function initGlow(root, { axis = 'y' } = {}) {
+  const cards = () => [...root.querySelectorAll('.card')];
+  root.addEventListener('pointermove', (e) => {
+    const card = e.target.closest('.card');
+    if (!card || e.pointerType !== 'mouse') return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+  root.addEventListener('pointerdown', (e) => {
+    const card = e.target.closest('.card');
+    if (!card || e.pointerType === 'mouse') return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    setActive(cards(), card);
+  });
+  if (canHover()) return;
+  let last = null;
+  onScrollFrame(() => {
+    const list = cards();
+    if (!list.length) return;
+    const cx = innerWidth / 2; const cy = innerHeight / 2;
+    let best = null; let bestD = Infinity;
+    for (const c of list) {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;
+      const d = axis === 'x' ? Math.abs(r.left + r.width / 2 - cx) : Math.abs(r.top + r.height / 2 - cy);
+      const limit = axis === 'x' ? r.width * 0.5 : r.height * 0.5;
+      if (d < bestD && d < limit) { best = c; bestD = d; }
+    }
+    if (best !== last) { setActive(list, best); last = best; }
+  });
+}
+
+function setActive(list, card) {
+  for (const c of list) c.classList.toggle('is-active', c === card);
+  if (card && !card.style.getPropertyValue('--mx')) { card.style.setProperty('--mx', '50%'); card.style.setProperty('--my', '40%'); }
+}
